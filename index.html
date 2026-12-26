@@ -2,139 +2,1197 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogo do Impostor</title>
-    <!-- CSS simples dentro do HTML para facilitar o seu Ctrl+C / Ctrl+V -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#231b4c">
+    <title>O Impostor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-top: #37286d;
+            --bg-mid: #231b4c;
+            --bg-bottom: #171235;
+            --card-bg: rgba(46, 36, 94, 0.82);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --surface: #342969;
+            --surface-strong: #261d52;
+            --text-main: #ffffff;
+            --text-muted: #bfb8e6;
+
+            --red: #f0544f;
+            --red-dark: #b92d29;
+            --blue: #39a0ed;
+            --blue-dark: #1d6eb0;
+            --green: #33c875;
+            --green-dark: #1d8f4f;
+            --yellow: #ffd24c;
+            --yellow-mid: #f6b828;
+            --yellow-dark: #b88108;
+            --orange: #f59e0b;
+            --orange-dark: #b45309;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #2c3e50;
-            color: white;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-mid);
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='28' r='10'/%3E%3Cline x1='35' y1='35' x2='44' y2='44'/%3E%3Cpath d='M78 88h28M83 88l2-11c1-3 11-3 12 0l2 11'/%3E%3Cpath d='M86 30l2-6 2 6 6 2-6 2-2 6-2-6-6-2z' fill='%23ffffff' fill-opacity='0.05' stroke='none'/%3E%3Ccircle cx='30' cy='88' r='2.5' fill='%23ffffff' fill-opacity='0.07' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 50% 0%, #4b3696 0%, transparent 55%),
+                linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: max(18px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            margin: 0;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 430px;
+            margin: auto 0;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 28px;
+            padding: 24px 18px 22px;
+            box-shadow:
+                0 22px 50px rgba(10, 6, 30, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            position: relative;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .escondido {
+            display: none !important;
+        }
+
+        .tela {
+            animation: entrarTela 0.25s ease-out;
+        }
+
+        @keyframes entrarTela {
+            from { opacity: 0; transform: translateY(8px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ================= CABEÇALHOS ================= */
+        .brand-hero {
             text-align: center;
-            padding: 20px;
+            margin-bottom: 22px;
         }
-        .container {
-            background-color: #34495e;
-            padding: 20px;
-            border-radius: 10px;
-            max-width: 400px;
-            margin: auto;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+
+        .mascote-hero {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 6px;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+            animation: flutuar 3.6s ease-in-out infinite;
         }
-        input, button, select {
-            width: 90%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: none;
-            font-size: 16px;
+
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
         }
-        button {
-            background-color: #e74c3c;
-            color: white;
-            cursor: pointer;
-            font-weight: bold;
+
+        .titulo-hero {
+            font-size: clamp(30px, 8vw, 38px);
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-shadow: 0 4px 0 rgba(16, 11, 42, 0.65);
         }
-        button:hover { background-color: #c0392b; }
-        .escondido { display: none; }
-        .papel-destaque {
+
+        .titulo-hero .destaque {
+            color: var(--yellow);
+        }
+
+        .subtitulo-hero {
+            margin: 4px 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .brand-compacto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .mascote-mini {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+        }
+
+        .titulo-compacto {
             font-size: 24px;
-            color: #f1c40f;
-            background: #2c3e50;
-            padding: 10px;
-            border-radius: 5px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 3px 0 rgba(16, 11, 42, 0.65);
         }
-        ul { list-style: none; padding: 0; }
-        li { background: #2c3e50; margin: 5px; padding: 10px; border-radius: 5px; }
+
+        /* ================= CAMPOS DE TEXTO ================= */
+        .grupo-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .campo-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .campo-icone {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: #7c74a8;
+            pointer-events: none;
+        }
+
+        .campo-input {
+            width: 100%;
+            min-height: 52px;
+            padding: 13px 16px 13px 46px;
+            border: 2px solid #e1dcf7;
+            border-radius: 16px;
+            background: #ffffff;
+            color: #261e4b;
+            font-family: inherit;
+            font-size: 16px; /* Mantém >=16px para impedir zoom automático no iPhone */
+            font-weight: 800;
+            outline: none;
+            box-shadow: 0 4px 0 rgba(18, 13, 46, 0.25);
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .campo-input::placeholder {
+            color: #8f87b8;
+            font-weight: 700;
+        }
+
+        .campo-input:focus {
+            border-color: var(--yellow);
+            box-shadow: 0 0 0 4px rgba(255, 210, 76, 0.28), 0 4px 0 rgba(18, 13, 46, 0.2);
+        }
+
+        /* ================= BOTÕES 3D TÁTEIS ================= */
+        .grupo-botoes {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            min-height: 52px;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            touch-action: manipulation;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+            user-select: none;
+        }
+
+        .btn:hover:not(:disabled) {
+            filter: brightness(1.06);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(4px);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-vermelho {
+            background: linear-gradient(180deg, #ff6961 0%, var(--red) 100%);
+            box-shadow: 0 5px 0 var(--red-dark), 0 10px 18px rgba(0, 0, 0, 0.22);
+        }
+        .btn-vermelho:active:not(:disabled) {
+            box-shadow: 0 1px 0 var(--red-dark);
+        }
+
+        .btn-azul {
+            background: linear-gradient(180deg, #56b4ff 0%, var(--blue) 100%);
+            box-shadow: 0 5px 0 var(--blue-dark), 0 10px 18px rgba(0, 0, 0, 0.22);
+        }
+        .btn-azul:active:not(:disabled) {
+            box-shadow: 0 1px 0 var(--blue-dark);
+        }
+
+        .btn-verde {
+            background: linear-gradient(180deg, #4ae08c 0%, var(--green) 100%);
+            box-shadow: 0 5px 0 var(--green-dark), 0 10px 18px rgba(0, 0, 0, 0.22);
+        }
+        .btn-verde:active:not(:disabled) {
+            box-shadow: 0 1px 0 var(--green-dark);
+        }
+
+        .btn-laranja {
+            background: linear-gradient(180deg, #fbbf24 0%, var(--orange) 100%);
+            box-shadow: 0 5px 0 var(--orange-dark), 0 10px 18px rgba(0, 0, 0, 0.22);
+        }
+        .btn-laranja:active:not(:disabled) {
+            box-shadow: 0 1px 0 var(--orange-dark);
+        }
+
+        /* ================= TELA 2: LOBBY ================= */
+        .badge-sala {
+            width: 100%;
+            border: 2px solid #ffe484;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #ffe066 0%, var(--yellow-mid) 100%);
+            color: #241b4e;
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 0 var(--yellow-dark), 0 10px 22px rgba(0, 0, 0, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            touch-action: manipulation;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+
+        .badge-sala:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--yellow-dark);
+        }
+
+        .badge-sala-texto {
+            font-size: clamp(24px, 7vw, 30px);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .badge-sala-copiar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: rgba(36, 27, 78, 0.14);
+            color: #241b4e;
+            flex-shrink: 0;
+        }
+
+        .dica-copiar {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin: -11px 0 16px;
+            text-align: center;
+        }
+
+        .secao-label {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ebe6ff;
+            text-align: center;
+            margin: 0 0 10px;
+        }
+
+        .grid-jogadores {
+            list-style: none;
+            margin: 0 0 18px;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .jogador-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 8px 10px;
+            box-shadow: 0 3px 0 rgba(16, 11, 42, 0.5);
+            min-width: 0;
+        }
+
+        .jogador-pill.eh-eu {
+            border-color: rgba(255, 210, 76, 0.55);
+            background: #3d3178;
+        }
+
+        .avatar-bola {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+            position: relative;
+        }
+
+        .avatar-coroa {
+            position: absolute;
+            top: -8px;
+            right: -6px;
+            font-size: 13px;
+            line-height: 1;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+        }
+
+        .jogador-nome {
+            font-size: 14px;
+            font-weight: 800;
+            color: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: left;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .seletor-wrapper {
+            position: relative;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            background: var(--surface-strong);
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 0 14px;
+            box-shadow: 0 4px 0 rgba(14, 10, 38, 0.55);
+        }
+
+        .seletor-icone {
+            width: 22px;
+            height: 22px;
+            color: var(--yellow);
+            flex-shrink: 0;
+            margin-right: 8px;
+        }
+
+        .seletor-prefixo {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-right: 6px;
+            white-space: nowrap;
+        }
+
+        .seletor-tema {
+            width: 100%;
+            min-height: 50px;
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 10px 26px 10px 0;
+        }
+
+        .seletor-tema option {
+            background: #231b4c;
+            color: #ffffff;
+        }
+
+        .seletor-seta {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            width: 18px;
+            height: 18px;
+            color: #d0c8ff;
+        }
+
+        .texto-espera {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            margin: 14px 0 0;
+        }
+
+        .pontinhos::after {
+            content: '';
+            display: inline-block;
+            width: 18px;
+            text-align: left;
+            animation: pontinhos 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes pontinhos {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+            100% { content: ''; }
+        }
+
+        /* ================= TELA 3: JOGO & VOTAÇÃO ================= */
+        .ticket-papel {
+            position: relative;
+            border-radius: 20px;
+            padding: 18px 46px 18px 46px;
+            margin-bottom: 18px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffe26b 0%, #f5b92b 100%);
+            border: 3px solid #fff0a8;
+            color: #241a49;
+            box-shadow:
+                0 7px 0 var(--yellow-dark),
+                0 14px 28px rgba(246, 184, 40, 0.25);
+            overflow: hidden;
+        }
+
+        .ticket-papel::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1.5px dashed rgba(36, 26, 73, 0.28);
+            border-radius: 13px;
+            pointer-events: none;
+        }
+
+        .ticket-papel.modo-impostor {
+            background: linear-gradient(135deg, #ff5f57 0%, #cf262b 100%);
+            border-color: #ffaaa6;
+            color: #ffffff;
+            box-shadow:
+                0 7px 0 #8a1519,
+                0 14px 28px rgba(239, 68, 68, 0.35);
+        }
+
+        .ticket-papel.modo-impostor::before {
+            border-color: rgba(255, 255, 255, 0.32);
+        }
+
+        .ticket-papel.modo-oculto {
+            background: linear-gradient(135deg, #4b3d8f 0%, #312564 100%);
+            border-color: rgba(255, 255, 255, 0.28);
+            color: #e6e1ff;
+            box-shadow:
+                0 7px 0 #1b133d,
+                0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .ticket-papel.modo-oculto::before {
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .ticket-titulo {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.85;
+            margin-bottom: 2px;
+            position: relative;
+        }
+
+        .ticket-valor {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: clamp(24px, 7.5vw, 33px);
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            line-height: 1.15;
+            word-break: break-word;
+            position: relative;
+        }
+
+        .btn-olho {
+            position: absolute;
+            top: 50%;
+            right: 11px;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.14);
+            color: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            padding: 0;
+            touch-action: manipulation;
+        }
+
+        .btn-olho:active {
+            transform: translateY(-50%) scale(0.92);
+        }
+
+        .barra-status-votacao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .barra-status-votacao .secao-label {
+            margin: 0;
+            text-align: left;
+        }
+
+        .chip-contagem {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #f3efff;
+            white-space: nowrap;
+        }
+
+        .lista-votacao {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .suspeito-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--surface);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 4px 0 rgba(16, 11, 42, 0.55);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .suspeito-item.votado-por-mim {
+            border-color: var(--yellow);
+            background: #423382;
+        }
+
+        .suspeito-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .suspeito-info .avatar-bola {
+            width: 38px;
+            height: 38px;
+            font-size: 17px;
+        }
+
+        .suspeito-nome {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-votar {
+            width: auto;
+            min-width: 82px;
+            min-height: 38px;
+            padding: 7px 14px;
+            font-size: 13px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 0 var(--red-dark);
+        }
+
+        .btn-votar:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--red-dark);
+        }
+
+        .selo-voto {
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .selo-voto.escolhido {
+            background: rgba(255, 210, 76, 0.2);
+            color: var(--yellow);
+            border: 1.5px solid rgba(255, 210, 76, 0.55);
+        }
+
+        .selo-voto.aguardando {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+        }
+
+        /* ================= TELA 4: RESULTADO ================= */
+        .resultado-box {
+            text-align: center;
+        }
+
+        .resultado-mascote {
+            width: 104px;
+            height: 104px;
+            margin: 0 auto 6px;
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+            animation: pularComemoracao 1.2s ease-in-out infinite;
+        }
+
+        @keyframes pularComemoracao {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        .resultado-titulo {
+            font-size: clamp(26px, 7.5vw, 32px);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            text-shadow: 0 4px 0 rgba(16, 11, 42, 0.65);
+        }
+
+        .card-resultado {
+            background: var(--surface-strong);
+            border: 2px solid rgba(255, 210, 76, 0.42);
+            border-radius: 20px;
+            padding: 20px 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 rgba(14, 10, 38, 0.6);
+        }
+
+        .card-resultado.impostor-venceu {
+            border-color: rgba(240, 84, 79, 0.65);
+        }
+
+        .card-resultado.empate {
+            border-color: rgba(245, 158, 11, 0.65);
+        }
+
+        .mensagem-resultado {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: clamp(19px, 5.2vw, 22px);
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--yellow);
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .card-resultado.impostor-venceu .mensagem-resultado {
+            color: #ff8e8a;
+        }
+
+        .card-resultado.empate .mensagem-resultado {
+            color: #fcd34d;
+        }
+
+        /* ================= TOAST (NOTIFICAÇÃO) ================= */
+        #toast-container {
+            position: fixed;
+            top: max(16px, env(safe-area-inset-top));
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: #221949;
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+            animation: toastEntrar 0.22s ease-out;
+        }
+
+        .toast.erro {
+            background: #6b1d22;
+            border-color: #ff7b75;
+        }
+
+        .toast.sucesso {
+            background: #174f33;
+            border-color: #5ee69c;
+        }
+
+        .toast.saindo {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.25s ease;
+        }
+
+        @keyframes toastEntrar {
+            from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ================= CONFETE ================= */
+        #confetti-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 900;
+        }
+
+        .confete {
+            position: absolute;
+            top: -16px;
+            width: 9px;
+            height: 15px;
+            border-radius: 3px;
+            opacity: 0.92;
+            animation: cairConfete linear infinite;
+        }
+
+        @keyframes cairConfete {
+            0% {
+                transform: translate3d(0, -10px, 0) rotateZ(0deg) rotateY(0deg);
+            }
+            100% {
+                transform: translate3d(var(--drift, 24px), 108dvh, 0) rotateZ(520deg) rotateY(360deg);
+            }
+        }
+
+        @media (max-width: 360px) {
+            .app-shell {
+                padding: 20px 14px 18px;
+                border-radius: 22px;
+            }
+            .grid-jogadores {
+                grid-template-columns: 1fr;
+            }
+            .ticket-papel {
+                padding: 16px 42px;
+            }
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>🕵️‍♂️ O Impostor</h1>
+<div id="confetti-container" aria-hidden="true"></div>
+<div id="toast-container" aria-live="polite"></div>
 
-    <!-- TELA 1: LOGIN (Digitar nome e escolher Criar ou Entrar) -->
-    <div id="tela-inicial">
-        <input type="text" id="nome-jogador" placeholder="Seu Nome">
-        <input type="text" id="codigo-sala" placeholder="Código (se for entrar)">
-        
-        <button onclick="criarSala()">Criar Nova Sala (Líder)</button>
-        <button onclick="entrarSala()" style="background-color: #3498db;">Entrar em Sala</button>
-    </div>
+<main class="app-shell">
 
-    <!-- TELA 2: LOBBY (Esperando a partida começar) -->
-    <div id="tela-lobby" class="escondido">
-        <h2>Sala: <span id="lbl-codigo">---</span></h2>
-        <p>Jogadores na sala:</p>
-        <ul id="lista-jogadores-lobby"></ul>
-        
-        <!-- Esta div só vai aparecer para quem criou a sala -->
+    <!-- ================= TELA 1: LOGIN ================= -->
+    <section id="tela-inicial" class="tela">
+        <div class="brand-hero">
+            <svg class="mascote-hero" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Brilho suave -->
+                <circle cx="60" cy="60" r="52" fill="#4f3ba0" opacity="0.38"/>
+                <!-- Corpo / Terno -->
+                <path d="M26 108c2-20 14-31 34-31s32 11 34 31z" fill="#3a335c" stroke="#181234" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Camisa e gravata -->
+                <path d="M49 79l11 22 11-22z" fill="#ffffff" stroke="#181234" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M57 81h6l3 20-6 5-6-5z" fill="#f0544f" stroke="#181234" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Golas -->
+                <path d="M48 77l-9 10 13 6zM72 77l9 10-13 6z" fill="#4d4475" stroke="#181234" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Pescoço e rosto -->
+                <rect x="52" y="68" width="16" height="12" rx="5" fill="#f5bd96" stroke="#181234" stroke-width="3.5"/>
+                <ellipse cx="60" cy="54" rx="22" ry="20" fill="#ffcca8" stroke="#181234" stroke-width="4"/>
+                <!-- Olhos e sorriso -->
+                <circle cx="52" cy="54" r="3.2" fill="#181234"/>
+                <circle cx="68" cy="54" r="3.2" fill="#181234"/>
+                <path d="M53 63c3 3.5 11 3.5 14 0" fill="none" stroke="#181234" stroke-width="3" stroke-linecap="round"/>
+                <!-- Chapéu Fedora -->
+                <path d="M31 40c0-17 11-24 29-24s29 7 29 24z" fill="#4f4873" stroke="#181234" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="31" y="34" width="58" height="8" rx="3" fill="#f0544f" stroke="#181234" stroke-width="3"/>
+                <ellipse cx="60" cy="41" rx="38" ry="8" fill="#3a335c" stroke="#181234" stroke-width="4"/>
+                <!-- Lupa -->
+                <line x1="92" y1="68" x2="103" y2="80" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+                <line x1="92" y1="68" x2="103" y2="80" stroke="#181234" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+                <circle cx="85" cy="60" r="11" fill="#9de2ff" fill-opacity="0.88" stroke="#39496e" stroke-width="5"/>
+                <path d="M80 55a6 6 0 0 1 7-2" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <h1 class="titulo-hero">O <span class="destaque">Impostor</span></h1>
+            <p class="subtitulo-hero">Descubra quem está mentindo na roda!</p>
+        </div>
+
+        <div class="grupo-inputs">
+            <div class="campo-wrapper">
+                <svg class="campo-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.4-8 5.2V21h16v-1.8c0-2.8-3.6-5.2-8-5.2Z"/>
+                </svg>
+                <input type="text" id="nome-jogador" class="campo-input" placeholder="Seu Nome" maxlength="20" autocomplete="nickname">
+            </div>
+
+            <div class="campo-wrapper">
+                <svg class="campo-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.5.5l2.5-2.5a5 5 0 0 0-7-7L11.5 5.5"/>
+                    <path d="M14 11a5 5 0 0 0-7.5-.5L4 13a5 5 0 0 0 7 7l1.5-1.5"/>
+                </svg>
+                <input type="text" id="codigo-sala" class="campo-input" placeholder="Código da Sala (para entrar)" inputmode="numeric" maxlength="6" autocomplete="off">
+            </div>
+        </div>
+
+        <div class="grupo-botoes">
+            <button type="button" id="btn-criar" class="btn btn-vermelho" onclick="criarSala()">Criar Nova Sala (Líder)</button>
+            <button type="button" id="btn-entrar" class="btn btn-azul" onclick="entrarSala()">Entrar em Sala</button>
+        </div>
+    </section>
+
+    <!-- ================= TELA 2: LOBBY ================= -->
+    <section id="tela-lobby" class="tela escondido">
+        <div class="brand-compacto">
+            <svg class="mascote-mini" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M26 108c2-20 14-31 34-31s32 11 34 31z" fill="#3a335c" stroke="#181234" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M57 81h6l3 20-6 5-6-5z" fill="#f0544f" stroke="#181234" stroke-width="3"/>
+                <ellipse cx="60" cy="54" rx="22" ry="20" fill="#ffcca8" stroke="#181234" stroke-width="5"/>
+                <circle cx="52" cy="54" r="3.5" fill="#181234"/>
+                <circle cx="68" cy="54" r="3.5" fill="#181234"/>
+                <path d="M31 40c0-17 11-24 29-24s29 7 29 24z" fill="#4f4873" stroke="#181234" stroke-width="5"/>
+                <rect x="31" y="34" width="58" height="8" rx="3" fill="#f0544f" stroke="#181234" stroke-width="3"/>
+                <ellipse cx="60" cy="41" rx="38" ry="8" fill="#3a335c" stroke="#181234" stroke-width="5"/>
+                <circle cx="88" cy="60" r="11" fill="#9de2ff" stroke="#39496e" stroke-width="5"/>
+            </svg>
+            <h2 class="titulo-compacto">O Impostor</h2>
+        </div>
+
+        <button type="button" class="badge-sala" onclick="copiarCodigoSala()" aria-label="Copiar código da sala">
+            <span class="badge-sala-texto">SALA: <span id="lbl-codigo">---</span></span>
+            <span class="badge-sala-copiar">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+            </span>
+        </button>
+        <p class="dica-copiar">Toque no código acima para copiar</p>
+
+        <p class="secao-label">Jogadores na sala (<span id="lbl-qtd-jogadores">0</span>)</p>
+        <ul id="lista-jogadores-lobby" class="grid-jogadores"></ul>
+
+        <!-- Painel visível apenas para o líder -->
         <div id="painel-lider" class="escondido">
-            <select id="tema-escolhido">
-                <option value="Animais">Animais</option>
-                <!-- Pode adicionar mais opções aqui conforme botar na planilha -->
-                <option value="Comidas">Comidas</option>
-                <option value="Cores">Cores</option>
-                <option value="Esportes">Esportes</option>
-                <option value="Frutas">Frutas</option>
-                <option value="Materiais">Materiais</option>
-                <option value="Objetos">Objetos</option>
-                <option value="Países">Países</option>
-                <option value="Profissões">Profissões</option>
-                <option value="Transportes">Transportes</option>
-            </select>
-            <button onclick="iniciarPartida()" style="background-color: #2ecc71;">Iniciar Jogo!</button>
-        </div>
-        <p style="font-size: 12px; color: #bdc3c7;">Aguardando início...</p>
-    </div>
-
-    <!-- TELA 3: O JOGO (Mostra o papel e quem votar) -->
-    <div id="tela-jogo" class="escondido">
-        <h2>Seu Papel:</h2>
-        <!-- Aqui vai aparecer a Palavra ou a palavra "IMPOSTOR" -->
-        <div class="papel-destaque" id="meu-papel">???</div>
-        
-        <p>Suspeitos para Votar:</p>
-        <ul id="lista-votacao"></ul>
-    </div>
-
-    <!-- TELA 4: RESULTADO -->
-    <div id="tela-resultado" class="escondido">
-        <h2>Fim de Rodada!</h2>
-        <h3 id="mensagem-resultado" style="color: #f1c40f;"></h3>
-        
-        <!-- Botão para jogar novamente (fim de jogo definitivo) -->
-        <div id="painel-lider-reiniciar" class="escondido">
-            <button onclick="reiniciarPartida()" style="background-color: #3498db; margin-top: 20px;">Jogar Outra Rodada</button>
+            <div class="seletor-wrapper">
+                <svg class="seletor-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/>
+                    <circle cx="12" cy="12" r="1.5"/>
+                </svg>
+                <span class="seletor-prefixo">Tema:</span>
+                <select id="tema-escolhido" class="seletor-tema">
+                    <option value="Animais">Animais</option>
+                    <option value="Comidas">Comidas</option>
+                    <option value="Cores">Cores</option>
+                    <option value="Esportes">Esportes</option>
+                    <option value="Frutas">Frutas</option>
+                    <option value="Materiais">Materiais</option>
+                    <option value="Objetos">Objetos</option>
+                    <option value="Países">Países</option>
+                    <option value="Profissões">Profissões</option>
+                    <option value="Transportes">Transportes</option>
+                </select>
+                <svg class="seletor-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                </svg>
+            </div>
+            <button type="button" id="btn-iniciar" class="btn btn-verde" onclick="iniciarPartida()">Iniciar Jogo!</button>
         </div>
 
-        <!-- Botão para refazer votação (aparece só no empate) -->
-        <div id="painel-lider-revotar" class="escondido">
-            <button onclick="pedirNovaVotacao()" style="background-color: #e67e22; margin-top: 20px;">Refazer Votação</button>
+        <p id="msg-aguardando-inicio" class="texto-espera">Aguardando o líder iniciar<span class="pontinhos"></span></p>
+    </section>
+
+    <!-- ================= TELA 3: JOGO / VOTAÇÃO ================= -->
+    <section id="tela-jogo" class="tela escondido">
+        <div class="brand-compacto">
+            <svg class="mascote-mini" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M26 108c2-20 14-31 34-31s32 11 34 31z" fill="#3a335c" stroke="#181234" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M57 81h6l3 20-6 5-6-5z" fill="#f0544f" stroke="#181234" stroke-width="3"/>
+                <ellipse cx="60" cy="54" rx="22" ry="20" fill="#ffcca8" stroke="#181234" stroke-width="5"/>
+                <circle cx="52" cy="54" r="3.5" fill="#181234"/>
+                <circle cx="68" cy="54" r="3.5" fill="#181234"/>
+                <path d="M31 40c0-17 11-24 29-24s29 7 29 24z" fill="#4f4873" stroke="#181234" stroke-width="5"/>
+                <rect x="31" y="34" width="58" height="8" rx="3" fill="#f0544f" stroke="#181234" stroke-width="3"/>
+                <ellipse cx="60" cy="41" rx="38" ry="8" fill="#3a335c" stroke="#181234" stroke-width="5"/>
+                <circle cx="88" cy="60" r="11" fill="#9de2ff" stroke="#39496e" stroke-width="5"/>
+            </svg>
+            <h2 class="titulo-compacto">O Impostor</h2>
         </div>
 
-        <p id="msg-aguardando-lider" style="font-size: 12px; color: #bdc3c7;">Aguardando o líder decidir...</p>
-    </div>
-</div>
+        <div id="card-papel" class="ticket-papel">
+            <div id="lbl-papel-titulo" class="ticket-titulo">Seu papel:</div>
+            <div id="meu-papel" class="ticket-valor">???</div>
+            <button type="button" id="btn-toggle-papel" class="btn-olho" onclick="alternarVisibilidadePapel()" aria-label="Ocultar ou mostrar seu papel" title="Ocultar / Mostrar">
+                <svg id="icone-olho" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></svg>
+            </button>
+        </div>
+
+        <div class="barra-status-votacao">
+            <p class="secao-label">Suspeitos para Votar:</p>
+            <span id="badge-votos" class="chip-contagem">Votos: 0 / 0</span>
+        </div>
+
+        <ul id="lista-votacao" class="lista-votacao"></ul>
+        <p id="dica-votacao" class="texto-espera">Converse com o grupo e toque em Votar quando decidir.</p>
+    </section>
+
+    <!-- ================= TELA 4: RESULTADO ================= -->
+    <section id="tela-resultado" class="tela escondido">
+        <div class="resultado-box">
+            <div class="brand-compacto" style="margin-bottom: 10px;">
+                <span class="titulo-compacto" style="font-size: 20px; opacity: 0.9;">O Impostor</span>
+            </div>
+
+            <div id="resultado-icone" class="resultado-mascote" aria-hidden="true"></div>
+            <h2 id="resultado-titulo" class="resultado-titulo">Fim de Rodada!</h2>
+
+            <div id="card-resultado" class="card-resultado">
+                <h3 id="mensagem-resultado" class="mensagem-resultado"></h3>
+            </div>
+
+            <div id="painel-lider-reiniciar" class="escondido">
+                <button type="button" id="btn-reiniciar" class="btn btn-azul" onclick="reiniciarPartida()">Jogar Outra Rodada</button>
+            </div>
+
+            <div id="painel-lider-revotar" class="escondido">
+                <button type="button" id="btn-revotar" class="btn btn-laranja" onclick="pedirNovaVotacao()">Refazer Votação</button>
+            </div>
+
+            <p id="msg-aguardando-lider" class="texto-espera">Aguardando o líder decidir<span class="pontinhos"></span></p>
+        </div>
+    </section>
+
+</main>
 
 <script>
     /**
      * =========================================================================
-     * JOGO DO IMPOSTOR - FRONTEND (COM POLLING DE 60s E TRAVA DE ACELERAÇÃO NO VOTO)
+     * JOGO DO IMPOSTOR - FRONTEND (PARTY GAME VIBRANTE + POLLING INTELIGENTE)
      * =========================================================================
      */
 
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyB28g9F4BVkyU8q83b3HnnRGO3qrkR4qGEMwt82f-CkCg2eBVscHbvPcWLbXX6lGwj/exec";
 
-    let meuID = Math.random().toString(36).substring(7);
+    // Tempos de polling (em milissegundos) — fácil ajustar se quiser economizar mais cota
+    const POLL_RAPIDO = 3000;      // Lobby, pós-voto e resultado (3s)
+    const POLL_DISCUSSAO = 60000;  // Enquanto conversa sem votar (60s)
+
+    const CORES_AVATAR = [
+        "#f0544f", "#39a0ed", "#33c875", "#f59e0b", "#a855f7",
+        "#ec4899", "#14b8a6", "#f97316", "#6366f1", "#eab308"
+    ];
+
+    const SVG_OLHO_ABERTO = '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/>';
+    const SVG_OLHO_FECHADO = '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+
+    const SVG_VITORIA = `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="50" fill="#ffd24c" opacity="0.2"/>
+            <path d="M22 62L14 44M98 62l8-18" stroke="#3a335c" stroke-width="11" stroke-linecap="round"/>
+            <path d="M22 62L14 44M98 62l8-18" stroke="#181234" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
+            <circle cx="13" cy="41" r="6" fill="#ffcca8" stroke="#181234" stroke-width="3"/>
+            <circle cx="107" cy="41" r="6" fill="#ffcca8" stroke="#181234" stroke-width="3"/>
+            <path d="M26 108c2-20 14-31 34-31s32 11 34 31z" fill="#3a335c" stroke="#181234" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M49 79l11 22 11-22z" fill="#fff" stroke="#181234" stroke-width="3"/>
+            <path d="M57 81h6l3 20-6 5-6-5z" fill="#f0544f" stroke="#181234" stroke-width="2.5"/>
+            <ellipse cx="60" cy="54" rx="22" ry="20" fill="#ffcca8" stroke="#181234" stroke-width="4"/>
+            <path d="M48 53c2-3 5-3 7 0M65 53c2-3 5-3 7 0" fill="none" stroke="#181234" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M51 62c3 6 15 6 18 0z" fill="#ffffff" stroke="#181234" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M31 40c0-17 11-24 29-24s29 7 29 24z" fill="#4f4873" stroke="#181234" stroke-width="4"/>
+            <rect x="31" y="34" width="58" height="8" rx="3" fill="#f0544f" stroke="#181234" stroke-width="3"/>
+            <ellipse cx="60" cy="41" rx="38" ry="8" fill="#3a335c" stroke="#181234" stroke-width="4"/>
+        </svg>`;
+
+    const SVG_DERROTA = `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="50" fill="#f0544f" opacity="0.22"/>
+            <path d="M26 108c2-20 14-31 34-31s32 11 34 31z" fill="#7c1d24" stroke="#181234" stroke-width="4" stroke-linejoin="round"/>
+            <ellipse cx="60" cy="54" rx="22" ry="20" fill="#2c1d3d" stroke="#181234" stroke-width="4"/>
+            <path d="M47 52l9 4-9 3M73 52l-9 4 9 3" fill="none" stroke="#ff6b66" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M49 66c6-4 16-4 22 0" fill="none" stroke="#ff6b66" stroke-width="3" stroke-linecap="round"/>
+            <path d="M31 40c0-17 11-24 29-24s29 7 29 24z" fill="#991b22" stroke="#181234" stroke-width="4"/>
+            <rect x="31" y="34" width="58" height="8" rx="3" fill="#181234"/>
+            <ellipse cx="60" cy="41" rx="38" ry="8" fill="#7c1d24" stroke="#181234" stroke-width="4"/>
+        </svg>`;
+
+    const SVG_EMPATE = `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="48" fill="#f59e0b" opacity="0.22"/>
+            <path d="M60 18l44 76H16z" fill="#fbbf24" stroke="#181234" stroke-width="5" stroke-linejoin="round"/>
+            <line x1="60" y1="45" x2="60" y2="69" stroke="#241a49" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="60" cy="82" r="4.5" fill="#241a49"/>
+        </svg>`;
+
+    let meuID = Math.random().toString(36).substring(2, 10);
     let meuNome = "";
     let salaAtual = "";
-    let loopAtualizacao; 
-    let intervaloAtual = 3000; 
-    let jaVotei = false; // 🔒 Trava para saber se este jogador já votou na rodada
+    let loopAtualizacao = null;
+    let intervaloAtual = POLL_RAPIDO;
+    let jaVotei = false;
+    let meuVotoAlvo = null;
+    let votoEmEnvio = false;
+    let partidaIniciando = false;
+    let papelReal = "???";
+    let papelOculto = false;
+    let ultimosJogadores = [];
+    let ultimoLider = "";
+    let confeteAtivo = false;
 
-    // Função que gerencia a troca inteligente da velocidade do relógio
+    // Utilitário seguro para evitar quebra de layout/HTML com nomes especiais
+    function escaparHTML(texto) {
+        return String(texto ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    function obterInicial(nome) {
+        const limpo = String(nome || "?").trim();
+        return limpo ? Array.from(limpo)[0].toUpperCase() : "?";
+    }
+
+    function obterCorAvatar(nome, indice) {
+        const str = String(nome || "");
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = str.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        return CORES_AVATAR[Math.abs(hash + indice) % CORES_AVATAR.length];
+    }
+
+    // Notificação flutuante no lugar de alert()
+    function mostrarAviso(mensagem, tipo = "info", duracao = 3200) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${tipo}`;
+        toast.textContent = mensagem;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('saindo');
+            setTimeout(() => toast.remove(), 260);
+        }, duracao);
+    }
+
+    function definirCarregando(btn, carregando, textoCarregando) {
+        if (!btn) return;
+        if (carregando) {
+            if (!btn.dataset.textoOriginal) {
+                btn.dataset.textoOriginal = btn.textContent;
+            }
+            btn.disabled = true;
+            btn.textContent = textoCarregando;
+        } else {
+            btn.disabled = false;
+            if (btn.dataset.textoOriginal) {
+                btn.textContent = btn.dataset.textoOriginal;
+            }
+        }
+    }
+
+    // Confetes para quando o jogador atual vencer
+    function ativarConfete() {
+        if (confeteAtivo) return;
+        confeteAtivo = true;
+        const container = document.getElementById('confetti-container');
+        container.innerHTML = "";
+        const cores = ["#ffd24c", "#f0544f", "#39a0ed", "#33c875", "#c084fc", "#ffffff"];
+
+        for (let i = 0; i < 36; i++) {
+            const peca = document.createElement('div');
+            peca.className = 'confete';
+            peca.style.left = `${Math.random() * 100}%`;
+            peca.style.backgroundColor = cores[i % cores.length];
+            peca.style.animationDuration = `${2.6 + Math.random() * 2.2}s`;
+            peca.style.animationDelay = `${Math.random() * 1.8}s`;
+            peca.style.setProperty('--drift', `${(Math.random() - 0.5) * 80}px`);
+            container.appendChild(peca);
+        }
+    }
+
+    function limparConfete() {
+        if (!confeteAtivo) return;
+        confeteAtivo = false;
+        document.getElementById('confetti-container').innerHTML = "";
+    }
+
+    // Controla a velocidade inteligente do polling
     function ajustarVelocidadePolling(novoTempo) {
+        if (!salaAtual) return;
         if (intervaloAtual !== novoTempo) {
             intervaloAtual = novoTempo;
             clearInterval(loopAtualizacao);
@@ -142,139 +1200,387 @@
         }
     }
 
-    // Gerencia a visibilidade das telas
+    // Troca a tela visível
     function mostrarTela(telaId) {
         document.getElementById('tela-inicial').classList.add('escondido');
         document.getElementById('tela-lobby').classList.add('escondido');
         document.getElementById('tela-jogo').classList.add('escondido');
-        document.getElementById('tela-resultado').classList.add('escondido'); 
-        
+        document.getElementById('tela-resultado').classList.add('escondido');
+
         document.getElementById(telaId).classList.remove('escondido');
+
+        if (telaId !== 'tela-resultado') {
+            limparConfete();
+        }
+    }
+
+    // Copiar código da sala com toque
+    function copiarCodigoSala() {
+        if (!salaAtual) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(salaAtual)
+                .then(() => mostrarAviso(`Código ${salaAtual} copiado!`, "sucesso", 2200))
+                .catch(() => copiarFallback(salaAtual));
+        } else {
+            copiarFallback(salaAtual);
+        }
+    }
+
+    function copiarFallback(texto) {
+        const temp = document.createElement('input');
+        temp.value = texto;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+            document.execCommand('copy');
+            mostrarAviso(`Código ${texto} copiado!`, "sucesso", 2200);
+        } catch (e) {
+            mostrarAviso(`Código da sala: ${texto}`, "info", 2500);
+        }
+        temp.remove();
+    }
+
+    // Ocultar / mostrar o papel (útil para evitar espiadinhas na roda!)
+    function alternarVisibilidadePapel() {
+        papelOculto = !papelOculto;
+        atualizarPapelUI();
+    }
+
+    function atualizarPapelUI() {
+        const card = document.getElementById('card-papel');
+        const titulo = document.getElementById('lbl-papel-titulo');
+        const valor = document.getElementById('meu-papel');
+        const iconeOlho = document.getElementById('icone-olho');
+
+        const ehImpostor = String(papelReal).trim().toUpperCase() === "IMPOSTOR";
+
+        card.classList.remove('modo-impostor', 'modo-oculto');
+
+        if (papelOculto) {
+            card.classList.add('modo-oculto');
+            titulo.textContent = "Papel oculto";
+            valor.textContent = "••••••";
+            iconeOlho.innerHTML = SVG_OLHO_FECHADO;
+        } else if (ehImpostor) {
+            card.classList.add('modo-impostor');
+            titulo.textContent = "Você é o:";
+            valor.textContent = "IMPOSTOR";
+            iconeOlho.innerHTML = SVG_OLHO_ABERTO;
+        } else {
+            titulo.textContent = "Seu papel:";
+            valor.textContent = papelReal || "???";
+            iconeOlho.innerHTML = SVG_OLHO_ABERTO;
+        }
     }
 
     // Criar Sala
-    // Ação do Botão: Criar Sala
     function criarSala() {
-        meuNome = document.getElementById('nome-jogador').value;
-        if (!meuNome) return alert("Digite seu nome!");
+        const inputNome = document.getElementById('nome-jogador');
+        const inputCodigo = document.getElementById('codigo-sala');
+        const codigoDigitado = inputCodigo.value.trim();
 
-        fetch(`${SCRIPT_URL}?acao=criarSala&nome=${meuNome}&id=${meuID}`)
+        if (codigoDigitado !== "") {
+            inputCodigo.focus();
+            return mostrarAviso("Código de sala inserido, apague para criar nova sala!", "erro");
+        }
+
+        meuNome = inputNome.value.trim();
+        if (!meuNome) {
+            inputNome.focus();
+            return mostrarAviso("Digite seu nome para criar a sala!", "erro");
+        }
+
+        const btn = document.getElementById('btn-criar');
+        definirCarregando(btn, true, "Criando sala...");
+
+        const url = `${SCRIPT_URL}?acao=criarSala&nome=${encodeURIComponent(meuNome)}&id=${encodeURIComponent(meuID)}`;
+        fetch(url)
             .then(res => res.json())
             .then(data => {
-                // 🛑 Se o servidor retornou erro (ex: limite de 3 salas atingido)
                 if (data.erro) {
-                    alert(data.erro);
-                    return; // Interrompe a execução para não mudar de tela
+                    mostrarAviso(data.erro, "erro", 4500);
+                    return;
                 }
 
-                salaAtual = data.codigo;
-                document.getElementById('lbl-codigo').innerText = salaAtual;
-                document.getElementById('painel-lider').classList.remove('escondido'); // Sou líder
+                salaAtual = String(data.codigo);
+                document.getElementById('lbl-codigo').textContent = salaAtual;
+                document.getElementById('painel-lider').classList.remove('escondido');
+                document.getElementById('msg-aguardando-inicio').classList.add('escondido');
                 mostrarTela('tela-lobby');
-                iniciarPolling(); // Começa a checar a sala
+                iniciarPolling();
+            })
+            .catch(() => {
+                mostrarAviso("Erro de conexão ao criar a sala. Tente novamente.", "erro");
+            })
+            .finally(() => {
+                definirCarregando(btn, false);
             });
     }
 
     // Entrar em Sala
     function entrarSala() {
-        meuNome = document.getElementById('nome-jogador').value;
-        salaAtual = document.getElementById('codigo-sala').value;
-        if (!meuNome || !salaAtual) return alert("Digite nome e código!");
+        const inputNome = document.getElementById('nome-jogador');
+        const inputCodigo = document.getElementById('codigo-sala');
+        meuNome = inputNome.value.trim();
+        const codigo = inputCodigo.value.trim();
 
-        fetch(`${SCRIPT_URL}?acao=entrarSala&nome=${meuNome}&codigo=${salaAtual}&id=${meuID}`)
+        if (!meuNome || !codigo) {
+            if (!meuNome) inputNome.focus();
+            else inputCodigo.focus();
+            return mostrarAviso("Digite seu nome e o código da sala!", "erro");
+        }
+
+        const btn = document.getElementById('btn-entrar');
+        definirCarregando(btn, true, "Entrando...");
+
+        const url = `${SCRIPT_URL}?acao=entrarSala&nome=${encodeURIComponent(meuNome)}&codigo=${encodeURIComponent(codigo)}&id=${encodeURIComponent(meuID)}`;
+        fetch(url)
             .then(res => res.json())
             .then(data => {
-                document.getElementById('lbl-codigo').innerText = salaAtual;
+                if (data.erro) {
+                    mostrarAviso(data.erro, "erro");
+                    return;
+                }
+
+                salaAtual = String(codigo);
+                document.getElementById('lbl-codigo').textContent = salaAtual;
+                document.getElementById('painel-lider').classList.add('escondido');
+                document.getElementById('msg-aguardando-inicio').classList.remove('escondido');
                 mostrarTela('tela-lobby');
                 iniciarPolling();
+            })
+            .catch(() => {
+                mostrarAviso("Erro de conexão ao entrar na sala. Tente novamente.", "erro");
+            })
+            .finally(() => {
+                definirCarregando(btn, false);
             });
     }
 
     // Iniciar Partida (Líder)
     function iniciarPartida() {
-        let tema = document.getElementById('tema-escolhido').value;
-        fetch(`${SCRIPT_URL}?acao=iniciarPartida&codigo=${salaAtual}&tema=${tema}`)
+        if (partidaIniciando) return; // Impede clique duplo
+
+        const tema = document.getElementById('tema-escolhido').value;
+        const btn = document.getElementById('btn-iniciar');
+        partidaIniciando = true;
+        definirCarregando(btn, true, "Iniciando...");
+
+        const url = `${SCRIPT_URL}?acao=iniciarPartida&codigo=${encodeURIComponent(salaAtual)}&tema=${encodeURIComponent(tema)}`;
+        fetch(url)
             .then(res => res.json())
             .then(data => {
                 if (data.erro) {
-                    alert(data.erro);
+                    partidaIniciando = false;
+                    definirCarregando(btn, false);
+                    mostrarAviso(data.erro, "erro", 4000);
+                } else {
+                    // Mantém o botão travado até a tela realmente mudar para "Jogando"
+                    atualizarTela();
                 }
+            })
+            .catch(() => {
+                partidaIniciando = false;
+                definirCarregando(btn, false);
+                mostrarAviso("Não foi possível iniciar. Verifique sua conexão.", "erro");
             });
     }
 
-    // Ação de Votar: Ativa a trava, acelera o polling para 3s e força checagem imediata
+
+    // Ação de Votar: trava instantaneamente na tela e acelera polling para 3s
     function votar(idAlvo) {
-        fetch(`${SCRIPT_URL}?acao=votar&codigo=${salaAtual}&id=${meuID}&votoEm=${idAlvo}`)
+        if (jaVotei || votoEmEnvio) return;
+
+        votoEmEnvio = true;
+        jaVotei = true;
+        meuVotoAlvo = String(idAlvo);
+        desenharTelaJogo(ultimosJogadores); // Atualiza na hora sem esperar o servidor
+
+        const url = `${SCRIPT_URL}?acao=votar&codigo=${encodeURIComponent(salaAtual)}&id=${encodeURIComponent(meuID)}&votoEm=${encodeURIComponent(idAlvo)}`;
+        fetch(url)
             .then(res => res.json())
-            .then(() => {
-                jaVotei = true; // 🔒 Marca que você já votou, impedindo o app de te jogar pra 60s de novo
-                alert("Voto computado!");
-                ajustarVelocidadePolling(3000); // 🚀 Acelera para 3 segundos
-                atualizarTela(); // Força checagem imediata
+            .then(data => {
+                if (data.erro) {
+                    jaVotei = false;
+                    meuVotoAlvo = null;
+                    mostrarAviso(data.erro, "erro");
+                    desenharTelaJogo(ultimosJogadores);
+                    return;
+                }
+                mostrarAviso("Voto computado!", "sucesso", 2200);
+                ajustarVelocidadePolling(POLL_RAPIDO);
+                atualizarTela();
+            })
+            .catch(() => {
+                jaVotei = false;
+                meuVotoAlvo = null;
+                mostrarAviso("Falha ao enviar voto. Tente novamente.", "erro");
+                desenharTelaJogo(ultimosJogadores);
+            })
+            .finally(() => {
+                votoEmEnvio = false;
             });
     }
 
-    // Inicializa o Polling
+    // Inicializa o Polling (limpa timer anterior se existir)
     function iniciarPolling() {
-        intervaloAtual = 3000;
+        clearInterval(loopAtualizacao);
+        intervaloAtual = POLL_RAPIDO;
         jaVotei = false;
+        meuVotoAlvo = null;
+        papelOculto = false;
+        papelReal = "???";
+	partidaIniciando = false;
+      	definirCarregando(document.getElementById('btn-iniciar'), false);
         loopAtualizacao = setInterval(atualizarTela, intervaloAtual);
-        atualizarTela(); 
+        atualizarTela();
+    }
+
+    function desenharListaLobby(jogadores, idLider) {
+        const ulLobby = document.getElementById('lista-jogadores-lobby');
+        document.getElementById('lbl-qtd-jogadores').textContent = jogadores.length;
+        ulLobby.innerHTML = "";
+
+        jogadores.forEach((j, idx) => {
+            const ehEu = String(j.id) === String(meuID);
+            const ehLider = String(j.id) === String(idLider);
+            const cor = obterCorAvatar(j.nome, idx);
+            const inicial = escaparHTML(obterInicial(j.nome));
+            const nomeExibicao = escaparHTML(j.nome) + (ehEu ? " (Você)" : "");
+            const coroa = ehLider ? '<span class="avatar-coroa" title="Líder">👑</span>' : '';
+
+            ulLobby.innerHTML += `
+                <li class="jogador-pill${ehEu ? ' eh-eu' : ''}">
+                    <span class="avatar-bola" style="background:${cor};">${inicial}${coroa}</span>
+                    <span class="jogador-nome">${nomeExibicao}</span>
+                </li>`;
+        });
     }
 
     // Atualização da Tela (Sincronização)
     function atualizarTela() {
-        fetch(`${SCRIPT_URL}?acao=estadoSala&codigo=${salaAtual}`)
+        if (!salaAtual) return;
+
+        fetch(`${SCRIPT_URL}?acao=estadoSala&codigo=${encodeURIComponent(salaAtual)}`)
             .then(res => res.json())
             .then(data => {
                 if (data.erro) {
-                    alert(data.erro);
-                    clearInterval(loopAtualizacao); 
+                    mostrarAviso(data.erro, "erro", 4500);
+                    clearInterval(loopAtualizacao);
+                    loopAtualizacao = null;
+                    salaAtual = "";
+                    papelReal = "???";
+                    limparConfete();
+		    partidaIniciando = false;
+                    definirCarregando(document.getElementById('btn-iniciar'), false);
                     mostrarTela('tela-inicial');
                     return;
                 }
 
-                let ulLobby = document.getElementById('lista-jogadores-lobby');
-                ulLobby.innerHTML = ""; 
-                data.jogadores.forEach(j => {
-                    ulLobby.innerHTML += `<li>${j.nome}</li>`;
-                });
+                const jogadores = data.jogadores || [];
+                const status = String(data.sala.status || "");
+                const souLider = String(data.sala.lider) === String(meuID);
+                ultimosJogadores = jogadores;
+                ultimoLider = data.sala.lider;
 
-                if (document.getElementById('painel-lider-reiniciar')) {
-                    document.getElementById('painel-lider-reiniciar').classList.add('escondido');
-                    document.getElementById('painel-lider-revotar').classList.add('escondido');
-                    document.getElementById('msg-aguardando-lider').classList.remove('escondido');
-                }
+                // Sincroniza a lista de jogadores no Lobby
+                desenharListaLobby(jogadores, ultimoLider);
 
-                // Lógica de telas e controle de tempo refinado
-                if (data.sala.status === "Aguardando") {
+                // Reseta painéis de resultado
+                document.getElementById('painel-lider-reiniciar').classList.add('escondido');
+                document.getElementById('painel-lider-revotar').classList.add('escondido');
+                document.getElementById('msg-aguardando-lider').classList.remove('escondido');
+
+                if (status === "Aguardando") {
                     mostrarTela('tela-lobby');
-                    jaVotei = false; // Reseta a trava ao voltar para o lobby
-                    ajustarVelocidadePolling(3000); 
-                }
-                else if (data.sala.status === "Jogando") {
-                    mostrarTela('tela-jogo');
-                    desenharTelaJogo(data.jogadores);
-                    
-                    // 🧠 O Pulo do Gato: Se você já votou, mantemos em 3s. Se não votou, dorme em 60s!
-                    if (jaVotei) {
-                        ajustarVelocidadePolling(3000); 
+                    jaVotei = false;
+                    meuVotoAlvo = null;
+                    papelOculto = false;
+                    papelReal = "???";
+
+                    if (souLider) {
+                        document.getElementById('painel-lider').classList.remove('escondido');
+                        document.getElementById('msg-aguardando-inicio').classList.add('escondido');
                     } else {
-                        ajustarVelocidadePolling(60000); // 💤 Dorme por 1 minuto poupando o Google
+                        document.getElementById('painel-lider').classList.add('escondido');
+                        document.getElementById('msg-aguardando-inicio').classList.remove('escondido');
                     }
-                } 
-                else if (data.sala.status.startsWith("Resultado") || data.sala.status.startsWith("Empate")) {
+
+                    ajustarVelocidadePolling(POLL_RAPIDO);
+                }
+                else if (status === "Jogando") {
+                    partidaIniciando = false;
+                  definirCarregando(document.getElementById('btn-iniciar'), false);
+		    mostrarTela('tela-jogo');
+
+                    // Se o servidor já registrou meu voto, garante que a trava acompanhe
+                    const eu = jogadores.find(j => String(j.id) === String(meuID));
+                    if (eu && eu.voto !== "" && eu.voto != null && !votoEmEnvio) {
+                        jaVotei = true;
+                        meuVotoAlvo = String(eu.voto);
+                    }
+
+                    desenharTelaJogo(jogadores);
+
+                    // Pulo do gato: se já votou, acelera; se ainda vai discutir, dorme 60s
+                    if (jaVotei) {
+                        ajustarVelocidadePolling(POLL_RAPIDO);
+                    } else {
+                        ajustarVelocidadePolling(POLL_DISCUSSAO);
+                    }
+                }
+                else if (status.startsWith("Resultado") || status.startsWith("Empate")) {
                     mostrarTela('tela-resultado');
-                    jaVotei = false; // Reseta a trava para a próxima rodada
-                    ajustarVelocidadePolling(3000); // Nos resultados: volta para 3 segundos para o líder reiniciar
-                    
-                    let tipoStatus = data.sala.status.split("|")[0]; 
-                    let textoFinal = data.sala.status.split("|")[1]; 
-                    document.getElementById('mensagem-resultado').innerText = textoFinal;
-                    
-                    if (data.sala.lider === meuID) {
+                    jaVotei = false;
+                    meuVotoAlvo = null;
+                    papelOculto = false;
+                    ajustarVelocidadePolling(POLL_RAPIDO);
+
+                    const partes = status.split("|");
+                    const tipoStatus = partes[0];
+                    const textoFinal = partes.slice(1).join("|") || "Rodada finalizada!";
+
+                    // Garante o papel atualizado direto do servidor para inverter o visual do Impostor
+                    const eu = jogadores.find(j => String(j.id) === String(meuID));
+                    if (eu && eu.papel) {
+                        papelReal = eu.papel;
+                    }
+                    const souImpostor = String(papelReal).trim().toUpperCase() === "IMPOSTOR";
+                    const equipeVenceu = textoFinal.toLowerCase().includes("vitória da equipe");
+                    const euVenci = souImpostor ? !equipeVenceu : equipeVenceu;
+
+                    const cardResultado = document.getElementById('card-resultado');
+                    const iconeResultado = document.getElementById('resultado-icone');
+                    const tituloResultado = document.getElementById('resultado-titulo');
+                    const msgResultado = document.getElementById('mensagem-resultado');
+
+                    cardResultado.classList.remove('impostor-venceu', 'empate');
+
+                    if (tipoStatus === "Empate") {
+                        cardResultado.classList.add('empate');
+                        tituloResultado.textContent = "Deu Empate!";
+                        msgResultado.textContent = textoFinal;
+                        iconeResultado.innerHTML = SVG_EMPATE;
+                        limparConfete();
+                    } else if (euVenci) {
+                        tituloResultado.textContent = souImpostor ? "Você venceu!" : "Fim de Rodada!";
+                        msgResultado.textContent = souImpostor
+                            ? textoFinal.replace("Vocês erraram!", "Você enganou a equipe!").replace(" O Impostor venceu!", "")
+                            : textoFinal;
+                        iconeResultado.innerHTML = SVG_VITORIA;
+                        ativarConfete();
+                    } else {
+                        cardResultado.classList.add('impostor-venceu');
+                        tituloResultado.textContent = souImpostor ? "Você perdeu!" : "Fim de Rodada!";
+                        msgResultado.textContent = souImpostor
+                            ? "A equipe descobriu que você era o Impostor!"
+                            : textoFinal;
+                        iconeResultado.innerHTML = SVG_DERROTA;
+                        limparConfete();
+                    }
+
+                    if (souLider) {
                         document.getElementById('msg-aguardando-lider').classList.add('escondido');
-                        
                         if (tipoStatus === "Empate") {
                             document.getElementById('painel-lider-revotar').classList.remove('escondido');
                         } else {
@@ -282,40 +1588,99 @@
                         }
                     }
                 }
+            })
+            .catch(() => {
+                // Erro silencioso no polling para não ficar pipocando alerta a cada ciclo
             });
     }
 
     function reiniciarPartida() {
+        const btn = document.getElementById('btn-reiniciar');
+        definirCarregando(btn, true, "Reiniciando...");
         jaVotei = false;
-        fetch(`${SCRIPT_URL}?acao=reiniciar&codigo=${salaAtual}`);
+        meuVotoAlvo = null;
+        papelOculto = false;
+
+        fetch(`${SCRIPT_URL}?acao=reiniciar&codigo=${encodeURIComponent(salaAtual)}`)
+            .then(() => atualizarTela())
+            .catch(() => mostrarAviso("Erro ao reiniciar partida.", "erro"))
+            .finally(() => definirCarregando(btn, false));
     }
 
     function pedirNovaVotacao() {
+        const btn = document.getElementById('btn-revotar');
+        definirCarregando(btn, true, "Liberando votos...");
         jaVotei = false;
-        fetch(`${SCRIPT_URL}?acao=novaVotacao&codigo=${salaAtual}`);
+        meuVotoAlvo = null;
+
+        fetch(`${SCRIPT_URL}?acao=novaVotacao&codigo=${encodeURIComponent(salaAtual)}`)
+            .then(() => atualizarTela())
+            .catch(() => mostrarAviso("Erro ao liberar nova votação.", "erro"))
+            .finally(() => definirCarregando(btn, false));
     }
 
     function desenharTelaJogo(jogadores) {
-    let ulVotos = document.getElementById('lista-votacao');
-    ulVotos.innerHTML = "";
+        const ulVotos = document.getElementById('lista-votacao');
+        ulVotos.innerHTML = "";
 
-    jogadores.forEach(j => {
-        if (j.id === meuID) {
-            document.getElementById('meu-papel').innerText = j.papel;
-        } else {
-            // Só mostra o botão "Votar" se o jogador ainda NÃO votou
-            let botaoVoto = jaVotei 
-                ? `<span style="float: right; color: #bdc3c7; font-size: 14px;">Aguardando...</span>` 
-                : `<button onclick="votar('${j.id}')" style="width: auto; padding: 5px; float: right;">Votar</button>`;
+        let totalVotos = 0;
 
-            ulVotos.innerHTML += `
-                <li>
-                    ${j.nome} 
-                    ${botaoVoto}
-                </li>`;
+        jogadores.forEach((j, idx) => {
+            if (j.voto !== "" && j.voto != null) {
+                totalVotos++;
+            }
+
+            if (String(j.id) === String(meuID)) {
+                papelReal = j.papel || "???";
+                atualizarPapelUI();
+            } else {
+                const cor = obterCorAvatar(j.nome, idx);
+                const inicial = escaparHTML(obterInicial(j.nome));
+                const nome = escaparHTML(j.nome);
+                const idEscapado = escaparHTML(j.id);
+                const foiMeuVoto = jaVotei && String(meuVotoAlvo) === String(j.id);
+
+                let acaoHTML = "";
+                if (jaVotei) {
+                    acaoHTML = foiMeuVoto
+                        ? `<span class="selo-voto escolhido">✓ Seu voto</span>`
+                        : `<span class="selo-voto aguardando">Aguardando</span>`;
+                } else {
+                    acaoHTML = `<button type="button" class="btn btn-vermelho btn-votar" onclick="votar('${idEscapado}')">Votar</button>`;
+                }
+
+                ulVotos.innerHTML += `
+                    <li class="suspeito-item${foiMeuVoto ? ' votado-por-mim' : ''}">
+                        <div class="suspeito-info">
+                            <span class="avatar-bola" style="background:${cor};">${inicial}</span>
+                            <span class="suspeito-nome">${nome}</span>
+                        </div>
+                        ${acaoHTML}
+                    </li>`;
+            }
+        });
+
+        const totalJogadores = jogadores.length;
+        // Se o jogador acabou de votar localmente e o servidor ainda não devolveu o registro
+        if (jaVotei && totalVotos === 0) {
+            totalVotos = 1;
+        }
+        document.getElementById('badge-votos').textContent = `Votos: ${totalVotos} / ${totalJogadores}`;
+        document.getElementById('dica-votacao').textContent = jaVotei
+            ? "Voto registrado! Aguardando os demais jogadores..."
+            : "Converse com o grupo e toque em Votar quando decidir.";
+    }
+
+    // Permite enviar com "Enter" no teclado do celular/PC
+    document.getElementById('nome-jogador').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            if (document.getElementById('codigo-sala').value.trim()) entrarSala();
+            else document.getElementById('codigo-sala').focus();
         }
     });
-}
+    document.getElementById('codigo-sala').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') entrarSala();
+    });
 </script>
 </body>
 </html>
