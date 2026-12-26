@@ -296,21 +296,26 @@
     }
 
     function desenharTelaJogo(jogadores) {
-        let ulVotos = document.getElementById('lista-votacao');
-        ulVotos.innerHTML = "";
+    let ulVotos = document.getElementById('lista-votacao');
+    ulVotos.innerHTML = "";
 
-        jogadores.forEach(j => {
-            if (j.id === meuID) {
-                document.getElementById('meu-papel').innerText = j.papel;
-            } else {
-                ulVotos.innerHTML += `
-                    <li>
-                        ${j.nome} 
-                        <button onclick="votar('${j.id}')" style="width: auto; padding: 5px; float: right;">Votar</button>
-                    </li>`;
-            }
-        });
-    }
+    jogadores.forEach(j => {
+        if (j.id === meuID) {
+            document.getElementById('meu-papel').innerText = j.papel;
+        } else {
+            // Só mostra o botão "Votar" se o jogador ainda NÃO votou
+            let botaoVoto = jaVotei 
+                ? `<span style="float: right; color: #bdc3c7; font-size: 14px;">Aguardando...</span>` 
+                : `<button onclick="votar('${j.id}')" style="width: auto; padding: 5px; float: right;">Votar</button>`;
+
+            ulVotos.innerHTML += `
+                <li>
+                    ${j.nome} 
+                    ${botaoVoto}
+                </li>`;
+        }
+    });
+}
 </script>
 </body>
 </html>
