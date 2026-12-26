@@ -137,7 +137,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .mascote-mini {
@@ -187,7 +187,7 @@
             background: #ffffff;
             color: #261e4b;
             font-family: inherit;
-            font-size: 16px; /* Mantém >=16px para impedir zoom automático no iPhone */
+            font-size: 16px;
             font-weight: 800;
             outline: none;
             box-shadow: 0 4px 0 rgba(18, 13, 46, 0.25);
@@ -405,7 +405,7 @@
 
         .seletor-wrapper {
             position: relative;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             background: var(--surface-strong);
@@ -463,6 +463,62 @@
             color: #d0c8ff;
         }
 
+        /* Controle segmentado mobile-first (1 | 2 | 3 votações) */
+        .seletor-votacoes {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--surface-strong);
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 8px 10px 8px 14px;
+            box-shadow: 0 4px 0 rgba(14, 10, 38, 0.55);
+        }
+
+        .seletor-votacoes-label {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .grupo-qtd-votacoes {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(14, 10, 38, 0.55);
+            border-radius: 12px;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .btn-qtd-votacao {
+            min-width: 44px;
+            height: 38px;
+            padding: 0 10px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.08s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-qtd-votacao:active {
+            transform: scale(0.95);
+        }
+
+        .btn-qtd-votacao.ativo {
+            background: linear-gradient(180deg, #ffe066 0%, var(--yellow-mid) 100%);
+            color: #241b4e;
+            box-shadow: 0 3px 0 var(--yellow-dark);
+        }
+
         .texto-espera {
             font-size: 13px;
             font-weight: 700;
@@ -488,11 +544,32 @@
         }
 
         /* ================= TELA 3: JOGO & VOTAÇÃO ================= */
+        .rodada-badge-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: -6px 0 12px;
+        }
+
+        .rodada-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 210, 76, 0.16);
+            border: 1.5px solid rgba(255, 210, 76, 0.5);
+            color: var(--yellow);
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
         .ticket-papel {
             position: relative;
             border-radius: 20px;
             padding: 18px 46px 18px 46px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             text-align: center;
             background: linear-gradient(135deg, #ffe26b 0%, #f5b92b 100%);
             border: 3px solid #fff0a8;
@@ -584,6 +661,19 @@
             transform: translateY(-50%) scale(0.92);
         }
 
+        .banner-eliminado {
+            background: rgba(240, 84, 79, 0.18);
+            border: 2px solid rgba(255, 123, 117, 0.55);
+            color: #ffd0ce;
+            border-radius: 16px;
+            padding: 11px 14px;
+            margin-bottom: 14px;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+
         .barra-status-votacao {
             display: flex;
             align-items: center;
@@ -633,6 +723,33 @@
         .suspeito-item.votado-por-mim {
             border-color: var(--yellow);
             background: #423382;
+        }
+
+        .suspeito-item.eliminado-item {
+            opacity: 0.56;
+            background: rgba(34, 26, 70, 0.72);
+            border-style: dashed;
+            border-color: rgba(255, 123, 117, 0.35);
+            box-shadow: none;
+        }
+
+        .suspeito-item.eliminado-item .avatar-bola {
+            filter: grayscale(0.85);
+        }
+
+        .suspeito-item.eliminado-item .suspeito-nome {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .divisor-eliminados {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: left;
+            margin: 14px 0 8px 2px;
+            opacity: 0.9;
         }
 
         .suspeito-info {
@@ -693,6 +810,12 @@
         .selo-voto.aguardando {
             background: rgba(255, 255, 255, 0.06);
             color: var(--text-muted);
+        }
+
+        .selo-voto.eliminado {
+            background: rgba(240, 84, 79, 0.2);
+            color: #ff9c99;
+            border: 1px solid rgba(240, 84, 79, 0.45);
         }
 
         /* ================= TELA 4: RESULTADO ================= */
@@ -845,6 +968,10 @@
             .ticket-papel {
                 padding: 16px 42px;
             }
+            .btn-qtd-votacao {
+                min-width: 38px;
+                height: 36px;
+            }
         }
     </style>
 </head>
@@ -859,27 +986,19 @@
     <section id="tela-inicial" class="tela">
         <div class="brand-hero">
             <svg class="mascote-hero" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Brilho suave -->
                 <circle cx="60" cy="60" r="52" fill="#4f3ba0" opacity="0.38"/>
-                <!-- Corpo / Terno -->
                 <path d="M26 108c2-20 14-31 34-31s32 11 34 31z" fill="#3a335c" stroke="#181234" stroke-width="4" stroke-linejoin="round"/>
-                <!-- Camisa e gravata -->
                 <path d="M49 79l11 22 11-22z" fill="#ffffff" stroke="#181234" stroke-width="3" stroke-linejoin="round"/>
                 <path d="M57 81h6l3 20-6 5-6-5z" fill="#f0544f" stroke="#181234" stroke-width="2.5" stroke-linejoin="round"/>
-                <!-- Golas -->
                 <path d="M48 77l-9 10 13 6zM72 77l9 10-13 6z" fill="#4d4475" stroke="#181234" stroke-width="3" stroke-linejoin="round"/>
-                <!-- Pescoço e rosto -->
                 <rect x="52" y="68" width="16" height="12" rx="5" fill="#f5bd96" stroke="#181234" stroke-width="3.5"/>
                 <ellipse cx="60" cy="54" rx="22" ry="20" fill="#ffcca8" stroke="#181234" stroke-width="4"/>
-                <!-- Olhos e sorriso -->
                 <circle cx="52" cy="54" r="3.2" fill="#181234"/>
                 <circle cx="68" cy="54" r="3.2" fill="#181234"/>
                 <path d="M53 63c3 3.5 11 3.5 14 0" fill="none" stroke="#181234" stroke-width="3" stroke-linecap="round"/>
-                <!-- Chapéu Fedora -->
                 <path d="M31 40c0-17 11-24 29-24s29 7 29 24z" fill="#4f4873" stroke="#181234" stroke-width="4" stroke-linejoin="round"/>
                 <rect x="31" y="34" width="58" height="8" rx="3" fill="#f0544f" stroke="#181234" stroke-width="3"/>
                 <ellipse cx="60" cy="41" rx="38" ry="8" fill="#3a335c" stroke="#181234" stroke-width="4"/>
-                <!-- Lupa -->
                 <line x1="92" y1="68" x2="103" y2="80" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
                 <line x1="92" y1="68" x2="103" y2="80" stroke="#181234" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
                 <circle cx="85" cy="60" r="11" fill="#9de2ff" fill-opacity="0.88" stroke="#39496e" stroke-width="5"/>
@@ -968,6 +1087,23 @@
                     <polyline points="6 9 12 15 18 9"/>
                 </svg>
             </div>
+
+            <!-- Controle segmentado: quantidade de votações na partida (1, 2 ou 3) -->
+            <div class="seletor-votacoes" role="group" aria-label="Quantidade de votações">
+                <div class="seletor-votacoes-label">
+                    <svg class="seletor-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    <span class="seletor-prefixo" style="margin-right:0;">Votações:</span>
+                </div>
+                <div class="grupo-qtd-votacoes">
+                    <button type="button" class="btn-qtd-votacao ativo" data-qtd="1" aria-pressed="true" onclick="selecionarMaxVotacoes(1)">1</button>
+                    <button type="button" class="btn-qtd-votacao" data-qtd="2" aria-pressed="false" onclick="selecionarMaxVotacoes(2)">2</button>
+                    <button type="button" class="btn-qtd-votacao" data-qtd="3" aria-pressed="false" onclick="selecionarMaxVotacoes(3)">3</button>
+                </div>
+            </div>
+
             <button type="button" id="btn-iniciar" class="btn btn-verde" onclick="iniciarPartida()">Iniciar Jogo!</button>
         </div>
 
@@ -991,6 +1127,10 @@
             <h2 class="titulo-compacto">O Impostor</h2>
         </div>
 
+        <div id="rodada-badge-wrapper" class="rodada-badge-wrapper escondido">
+            <span id="badge-rodada-votacao" class="rodada-badge">Votação 1 de 2</span>
+        </div>
+
         <div id="card-papel" class="ticket-papel">
             <div id="lbl-papel-titulo" class="ticket-titulo">Seu papel:</div>
             <div id="meu-papel" class="ticket-valor">???</div>
@@ -999,16 +1139,26 @@
             </button>
         </div>
 
+        <div id="banner-eliminado" class="banner-eliminado escondido">
+            Você foi eliminado nesta partida! Acompanhe o jogo e aguarde o resultado final sem votar.
+        </div>
+
         <div class="barra-status-votacao">
-            <p class="secao-label">Suspeitos para Votar:</p>
+            <p id="lbl-titulo-lista" class="secao-label">Suspeitos para Votar:</p>
             <span id="badge-votos" class="chip-contagem">Votos: 0 / 0</span>
         </div>
 
         <ul id="lista-votacao" class="lista-votacao"></ul>
+
+        <div id="bloco-eliminados" class="escondido">
+            <p class="divisor-eliminados">Eliminados nesta partida</p>
+            <ul id="lista-eliminados" class="lista-votacao"></ul>
+        </div>
+
         <p id="dica-votacao" class="texto-espera">Converse com o grupo e toque em Votar quando decidir.</p>
     </section>
 
-    <!-- ================= TELA 4: RESULTADO ================= -->
+    <!-- ================= TELA 4: RESULTADO / ELIMINAÇÃO / EMPATE ================= -->
     <section id="tela-resultado" class="tela escondido">
         <div class="resultado-box">
             <div class="brand-compacto" style="margin-bottom: 10px;">
@@ -1027,7 +1177,11 @@
             </div>
 
             <div id="painel-lider-revotar" class="escondido">
-                <button type="button" id="btn-revotar" class="btn btn-laranja" onclick="pedirNovaVotacao()">Refazer Votação</button>
+                <button type="button" id="btn-revotar" class="btn btn-laranja" onclick="pedirNovaVotacao('btn-revotar')">Refazer Votação</button>
+            </div>
+
+            <div id="painel-lider-proxima" class="escondido">
+                <button type="button" id="btn-proxima" class="btn btn-verde" onclick="pedirNovaVotacao('btn-proxima')">Iniciar Próxima Votação</button>
             </div>
 
             <p id="msg-aguardando-lider" class="texto-espera">Aguardando o líder decidir<span class="pontinhos"></span></p>
@@ -1039,15 +1193,16 @@
 <script>
     /**
      * =========================================================================
-     * JOGO DO IMPOSTOR - FRONTEND (PARTY GAME VIBRANTE + POLLING INTELIGENTE)
+     * JOGO DO IMPOSTOR - FRONTEND (PARTY GAME + MÚLTIPLAS VOTAÇÕES)
      * =========================================================================
      */
 
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyB28g9F4BVkyU8q83b3HnnRGO3qrkR4qGEMwt82f-CkCg2eBVscHbvPcWLbXX6lGwj/exec";
 
-    // Tempos de polling (em milissegundos) — fácil ajustar se quiser economizar mais cota
+    // Tempos de polling (em milissegundos)
     const POLL_RAPIDO = 3000;      // Lobby, pós-voto e resultado (3s)
-    const POLL_DISCUSSAO = 60000;  // Enquanto conversa sem votar (60s)
+    const POLL_ESPECTADOR = 8000;  // Jogador já eliminado acompanhando (8s)
+    const POLL_DISCUSSAO = 60000;  // Jogador vivo discutindo antes de votar (60s)
 
     const CORES_AVATAR = [
         "#f0544f", "#39a0ed", "#33c875", "#f59e0b", "#a855f7",
@@ -1099,18 +1254,25 @@
     let meuNome = "";
     let salaAtual = "";
     let loopAtualizacao = null;
+    let seqRequisicao = 0;
+    let ultimaSeqAplicada = 0;
     let intervaloAtual = POLL_RAPIDO;
     let jaVotei = false;
     let meuVotoAlvo = null;
     let votoEmEnvio = false;
     let partidaIniciando = false;
+    let acaoRodadaEmEnvio = false;
     let papelReal = "???";
     let papelOculto = false;
+    let estouEliminado = false;
+    let maxVotacoesSelecionado = 1;
+    let maxVotacoesSala = 1;
+    let votacaoAtualSala = 1;
+    let ultimoNumeroVotacao = 1;
     let ultimosJogadores = [];
     let ultimoLider = "";
     let confeteAtivo = false;
 
-    // Utilitário seguro para evitar quebra de layout/HTML com nomes especiais
     function escaparHTML(texto) {
         return String(texto ?? "")
             .replace(/&/g, "&amp;")
@@ -1134,7 +1296,15 @@
         return CORES_AVATAR[Math.abs(hash + indice) % CORES_AVATAR.length];
     }
 
-    // Notificação flutuante no lugar de alert()
+    function selecionarMaxVotacoes(qtd) {
+        maxVotacoesSelecionado = qtd;
+        document.querySelectorAll('.btn-qtd-votacao').forEach(btn => {
+            const ativo = Number(btn.dataset.qtd) === qtd;
+            btn.classList.toggle('ativo', ativo);
+            btn.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+        });
+    }
+
     function mostrarAviso(mensagem, tipo = "info", duracao = 3200) {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
@@ -1164,7 +1334,15 @@
         }
     }
 
-    // Confetes para quando o jogador atual vencer
+    function liberarBotoesRodada() {
+        partidaIniciando = false;
+        acaoRodadaEmEnvio = false;
+        definirCarregando(document.getElementById('btn-iniciar'), false);
+        definirCarregando(document.getElementById('btn-reiniciar'), false);
+        definirCarregando(document.getElementById('btn-revotar'), false);
+        definirCarregando(document.getElementById('btn-proxima'), false);
+    }
+
     function ativarConfete() {
         if (confeteAtivo) return;
         confeteAtivo = true;
@@ -1190,7 +1368,6 @@
         document.getElementById('confetti-container').innerHTML = "";
     }
 
-    // Controla a velocidade inteligente do polling
     function ajustarVelocidadePolling(novoTempo) {
         if (!salaAtual) return;
         if (intervaloAtual !== novoTempo) {
@@ -1200,7 +1377,6 @@
         }
     }
 
-    // Troca a tela visível
     function mostrarTela(telaId) {
         document.getElementById('tela-inicial').classList.add('escondido');
         document.getElementById('tela-lobby').classList.add('escondido');
@@ -1214,7 +1390,6 @@
         }
     }
 
-    // Copiar código da sala com toque
     function copiarCodigoSala() {
         if (!salaAtual) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1240,7 +1415,6 @@
         temp.remove();
     }
 
-    // Ocultar / mostrar o papel (útil para evitar espiadinhas na roda!)
     function alternarVisibilidadePapel() {
         papelOculto = !papelOculto;
         atualizarPapelUI();
@@ -1281,7 +1455,7 @@
 
         if (codigoDigitado !== "") {
             inputCodigo.focus();
-            return mostrarAviso("Código de sala inserido, apague para criar nova sala!", "erro");
+            return mostrarAviso("Código de sala inserido, apague para criar nova sala", "erro");
         }
 
         meuNome = inputNome.value.trim();
@@ -1338,7 +1512,7 @@
             .then(res => res.json())
             .then(data => {
                 if (data.erro) {
-                    mostrarAviso(data.erro, "erro");
+                    mostrarAviso(data.erro, "erro", 4000);
                     return;
                 }
 
@@ -1357,16 +1531,16 @@
             });
     }
 
-    // Iniciar Partida (Líder)
+    // Iniciar Partida (Líder) — permanece travado até a tela realmente mudar para "Jogando"
     function iniciarPartida() {
-        if (partidaIniciando) return; // Impede clique duplo
+        if (partidaIniciando) return;
 
         const tema = document.getElementById('tema-escolhido').value;
         const btn = document.getElementById('btn-iniciar');
         partidaIniciando = true;
         definirCarregando(btn, true, "Iniciando...");
 
-        const url = `${SCRIPT_URL}?acao=iniciarPartida&codigo=${encodeURIComponent(salaAtual)}&tema=${encodeURIComponent(tema)}`;
+        const url = `${SCRIPT_URL}?acao=iniciarPartida&codigo=${encodeURIComponent(salaAtual)}&tema=${encodeURIComponent(tema)}&maxVotacoes=${encodeURIComponent(maxVotacoesSelecionado)}`;
         fetch(url)
             .then(res => res.json())
             .then(data => {
@@ -1375,7 +1549,6 @@
                     definirCarregando(btn, false);
                     mostrarAviso(data.erro, "erro", 4000);
                 } else {
-                    // Mantém o botão travado até a tela realmente mudar para "Jogando"
                     atualizarTela();
                 }
             })
@@ -1386,15 +1559,14 @@
             });
     }
 
-
-    // Ação de Votar: trava instantaneamente na tela e acelera polling para 3s
+    // Ação de Votar
     function votar(idAlvo) {
-        if (jaVotei || votoEmEnvio) return;
+        if (jaVotei || votoEmEnvio || estouEliminado) return;
 
         votoEmEnvio = true;
         jaVotei = true;
         meuVotoAlvo = String(idAlvo);
-        desenharTelaJogo(ultimosJogadores); // Atualiza na hora sem esperar o servidor
+        desenharTelaJogo(ultimosJogadores);
 
         const url = `${SCRIPT_URL}?acao=votar&codigo=${encodeURIComponent(salaAtual)}&id=${encodeURIComponent(meuID)}&votoEm=${encodeURIComponent(idAlvo)}`;
         fetch(url)
@@ -1403,8 +1575,8 @@
                 if (data.erro) {
                     jaVotei = false;
                     meuVotoAlvo = null;
-                    mostrarAviso(data.erro, "erro");
-                    desenharTelaJogo(ultimosJogadores);
+                    mostrarAviso(data.erro, "erro", 3800);
+                    atualizarTela();
                     return;
                 }
                 mostrarAviso("Voto computado!", "sucesso", 2200);
@@ -1414,15 +1586,16 @@
             .catch(() => {
                 jaVotei = false;
                 meuVotoAlvo = null;
-                mostrarAviso("Falha ao enviar voto. Tente novamente.", "erro");
+                mostrarAviso("Sem resposta do servidor. Verificando seu voto...", "info", 2800);
                 desenharTelaJogo(ultimosJogadores);
+                ajustarVelocidadePolling(POLL_RAPIDO);
+                atualizarTela();
             })
             .finally(() => {
                 votoEmEnvio = false;
             });
     }
 
-    // Inicializa o Polling (limpa timer anterior se existir)
     function iniciarPolling() {
         clearInterval(loopAtualizacao);
         intervaloAtual = POLL_RAPIDO;
@@ -1430,8 +1603,11 @@
         meuVotoAlvo = null;
         papelOculto = false;
         papelReal = "???";
-	partidaIniciando = false;
-      	definirCarregando(document.getElementById('btn-iniciar'), false);
+        estouEliminado = false;
+        maxVotacoesSala = 1;
+        votacaoAtualSala = 1;
+        ultimoNumeroVotacao = 1;
+        liberarBotoesRodada();
         loopAtualizacao = setInterval(atualizarTela, intervaloAtual);
         atualizarTela();
     }
@@ -1460,19 +1636,24 @@
     // Atualização da Tela (Sincronização)
     function atualizarTela() {
         if (!salaAtual) return;
+        const salaDaReq = salaAtual;
+        const minhaSeq = ++seqRequisicao;
 
-        fetch(`${SCRIPT_URL}?acao=estadoSala&codigo=${encodeURIComponent(salaAtual)}`)
+        fetch(`${SCRIPT_URL}?acao=estadoSala&codigo=${encodeURIComponent(salaDaReq)}&_t=${Date.now()}`)
             .then(res => res.json())
             .then(data => {
+                // Ignora respostas antigas fora de ordem ou de outra sala
+                if (salaDaReq !== salaAtual || minhaSeq < ultimaSeqAplicada) return;
+                ultimaSeqAplicada = minhaSeq;
                 if (data.erro) {
                     mostrarAviso(data.erro, "erro", 4500);
                     clearInterval(loopAtualizacao);
                     loopAtualizacao = null;
                     salaAtual = "";
                     papelReal = "???";
+                    estouEliminado = false;
+                    liberarBotoesRodada();
                     limparConfete();
-		    partidaIniciando = false;
-                    definirCarregando(document.getElementById('btn-iniciar'), false);
                     mostrarTela('tela-inicial');
                     return;
                 }
@@ -1480,23 +1661,37 @@
                 const jogadores = data.jogadores || [];
                 const status = String(data.sala.status || "");
                 const souLider = String(data.sala.lider) === String(meuID);
+                maxVotacoesSala = Number(data.sala.maxVotacoes) || 1;
+                votacaoAtualSala = Number(data.sala.votacaoAtual) || 1;
                 ultimosJogadores = jogadores;
                 ultimoLider = data.sala.lider;
 
-                // Sincroniza a lista de jogadores no Lobby
+                const eu = jogadores.find(j => String(j.id) === String(meuID));
+                estouEliminado = Boolean(eu && eu.eliminado);
+                if (eu && eu.papel) {
+                    papelReal = eu.papel;
+                }
+
                 desenharListaLobby(jogadores, ultimoLider);
 
                 // Reseta painéis de resultado
                 document.getElementById('painel-lider-reiniciar').classList.add('escondido');
                 document.getElementById('painel-lider-revotar').classList.add('escondido');
+                document.getElementById('painel-lider-proxima').classList.add('escondido');
                 document.getElementById('msg-aguardando-lider').classList.remove('escondido');
 
                 if (status === "Aguardando") {
+                    acaoRodadaEmEnvio = false;
+                    definirCarregando(document.getElementById('btn-reiniciar'), false);
+                    definirCarregando(document.getElementById('btn-revotar'), false);
+                    definirCarregando(document.getElementById('btn-proxima'), false);
                     mostrarTela('tela-lobby');
                     jaVotei = false;
                     meuVotoAlvo = null;
                     papelOculto = false;
                     papelReal = "???";
+                    estouEliminado = false;
+                    ultimoNumeroVotacao = 1;
 
                     if (souLider) {
                         document.getElementById('painel-lider').classList.remove('escondido');
@@ -1509,28 +1704,37 @@
                     ajustarVelocidadePolling(POLL_RAPIDO);
                 }
                 else if (status === "Jogando") {
-                    partidaIniciando = false;
-                  definirCarregando(document.getElementById('btn-iniciar'), false);
-		    mostrarTela('tela-jogo');
+                    liberarBotoesRodada();
+                    mostrarTela('tela-jogo');
 
-                    // Se o servidor já registrou meu voto, garante que a trava acompanhe
-                    const eu = jogadores.find(j => String(j.id) === String(meuID));
-                    if (eu && eu.voto !== "" && eu.voto != null && !votoEmEnvio) {
+                    if (votacaoAtualSala !== ultimoNumeroVotacao) {
+                        jaVotei = false;
+                        meuVotoAlvo = null;
+                        ultimoNumeroVotacao = votacaoAtualSala;
+                    }
+
+                    if (estouEliminado) {
+                        jaVotei = false;
+                        meuVotoAlvo = null;
+                    } else if (eu && eu.voto !== "" && eu.voto != null && !votoEmEnvio) {
                         jaVotei = true;
                         meuVotoAlvo = String(eu.voto);
                     }
 
                     desenharTelaJogo(jogadores);
 
-                    // Pulo do gato: se já votou, acelera; se ainda vai discutir, dorme 60s
-                    if (jaVotei) {
+                    if (estouEliminado) {
+                        ajustarVelocidadePolling(POLL_ESPECTADOR);
+                    } else if (jaVotei) {
                         ajustarVelocidadePolling(POLL_RAPIDO);
                     } else {
                         ajustarVelocidadePolling(POLL_DISCUSSAO);
                     }
                 }
-                else if (status.startsWith("Resultado") || status.startsWith("Empate")) {
+                else if (status.startsWith("Resultado") || status.startsWith("Empate") || status.startsWith("Eliminacao")) {
                     mostrarTela('tela-resultado');
+			partidaIniciando = false;
+                    definirCarregando(document.getElementById('btn-iniciar'), false);
                     jaVotei = false;
                     meuVotoAlvo = null;
                     papelOculto = false;
@@ -1540,11 +1744,6 @@
                     const tipoStatus = partes[0];
                     const textoFinal = partes.slice(1).join("|") || "Rodada finalizada!";
 
-                    // Garante o papel atualizado direto do servidor para inverter o visual do Impostor
-                    const eu = jogadores.find(j => String(j.id) === String(meuID));
-                    if (eu && eu.papel) {
-                        papelReal = eu.papel;
-                    }
                     const souImpostor = String(papelReal).trim().toUpperCase() === "IMPOSTOR";
                     const equipeVenceu = textoFinal.toLowerCase().includes("vitória da equipe");
                     const euVenci = souImpostor ? !equipeVenceu : equipeVenceu;
@@ -1562,10 +1761,23 @@
                         msgResultado.textContent = textoFinal;
                         iconeResultado.innerHTML = SVG_EMPATE;
                         limparConfete();
+                    } else if (tipoStatus === "Eliminacao") {
+                        if (estouEliminado) {
+                            cardResultado.classList.add('impostor-venceu');
+                            tituloResultado.textContent = "Você foi eliminado!";
+                            msgResultado.textContent = "A equipe votou em você, mas você NÃO era o Impostor! Você não vota nas próximas rodadas.";
+                            iconeResultado.innerHTML = SVG_DERROTA;
+                        } else {
+                            cardResultado.classList.add('empate');
+                            tituloResultado.textContent = "Não era o Impostor!";
+                            msgResultado.textContent = textoFinal;
+                            iconeResultado.innerHTML = SVG_EMPATE;
+                        }
+                        limparConfete();
                     } else if (euVenci) {
                         tituloResultado.textContent = souImpostor ? "Você venceu!" : "Fim de Rodada!";
                         msgResultado.textContent = souImpostor
-                            ? textoFinal.replace("Vocês erraram!", "Você enganou a equipe!").replace(" O Impostor venceu!", "")
+                            ? textoFinal.replace("Vocês erraram!", "Você enganou a equipe!").replace(/\. (?:O Impostor|Sobraram).*$/, ".")
                             : textoFinal;
                         iconeResultado.innerHTML = SVG_VITORIA;
                         ativarConfete();
@@ -1583,6 +1795,8 @@
                         document.getElementById('msg-aguardando-lider').classList.add('escondido');
                         if (tipoStatus === "Empate") {
                             document.getElementById('painel-lider-revotar').classList.remove('escondido');
+                        } else if (tipoStatus === "Eliminacao") {
+                            document.getElementById('painel-lider-proxima').classList.remove('escondido');
                         } else {
                             document.getElementById('painel-lider-reiniciar').classList.remove('escondido');
                         }
@@ -1590,88 +1804,168 @@
                 }
             })
             .catch(() => {
-                // Erro silencioso no polling para não ficar pipocando alerta a cada ciclo
+                // Erro silencioso no polling para não pipocar alerta repetidamente
             });
     }
 
     function reiniciarPartida() {
+        if (acaoRodadaEmEnvio) return;
+
         const btn = document.getElementById('btn-reiniciar');
+        acaoRodadaEmEnvio = true;
         definirCarregando(btn, true, "Reiniciando...");
         jaVotei = false;
         meuVotoAlvo = null;
         papelOculto = false;
 
         fetch(`${SCRIPT_URL}?acao=reiniciar&codigo=${encodeURIComponent(salaAtual)}`)
-            .then(() => atualizarTela())
-            .catch(() => mostrarAviso("Erro ao reiniciar partida.", "erro"))
-            .finally(() => definirCarregando(btn, false));
+            .then(res => res.json())
+            .then(data => {
+                if (data.erro) {
+                    acaoRodadaEmEnvio = false;
+                    definirCarregando(btn, false);
+                    mostrarAviso(data.erro, "erro");
+                } else {
+                    atualizarTela();
+                }
+            })
+            .catch(() => {
+                acaoRodadaEmEnvio = false;
+                definirCarregando(btn, false);
+                mostrarAviso("Erro ao reiniciar partida.", "erro");
+            });
     }
 
-    function pedirNovaVotacao() {
-        const btn = document.getElementById('btn-revotar');
-        definirCarregando(btn, true, "Liberando votos...");
+    function pedirNovaVotacao(btnId) {
+        if (acaoRodadaEmEnvio) return;
+
+        const btn = document.getElementById(btnId || 'btn-revotar');
+        acaoRodadaEmEnvio = true;
+        definirCarregando(btn, true, "Liberando...");
         jaVotei = false;
         meuVotoAlvo = null;
 
         fetch(`${SCRIPT_URL}?acao=novaVotacao&codigo=${encodeURIComponent(salaAtual)}`)
-            .then(() => atualizarTela())
-            .catch(() => mostrarAviso("Erro ao liberar nova votação.", "erro"))
-            .finally(() => definirCarregando(btn, false));
+            .then(res => res.json())
+            .then(data => {
+                if (data.erro) {
+                    acaoRodadaEmEnvio = false;
+                    definirCarregando(btn, false);
+                    mostrarAviso(data.erro, "erro");
+                } else {
+                    atualizarTela();
+                }
+            })
+            .catch(() => {
+                acaoRodadaEmEnvio = false;
+                definirCarregando(btn, false);
+                mostrarAviso("Erro ao liberar votação.", "erro");
+            });
     }
 
     function desenharTelaJogo(jogadores) {
         const ulVotos = document.getElementById('lista-votacao');
-        ulVotos.innerHTML = "";
+        const ulEliminados = document.getElementById('lista-eliminados');
+        const blocoEliminados = document.getElementById('bloco-eliminados');
+        const bannerEliminado = document.getElementById('banner-eliminado');
+        const badgeRodadaWrapper = document.getElementById('rodada-badge-wrapper');
+        const badgeRodada = document.getElementById('badge-rodada-votacao');
+        const tituloLista = document.getElementById('lbl-titulo-lista');
 
+        // Mostra badge "Votação X de Y" quando há mais de 1 votação configurada
+        if (maxVotacoesSala > 1) {
+            badgeRodadaWrapper.classList.remove('escondido');
+            badgeRodada.textContent = `Votação ${votacaoAtualSala} de ${maxVotacoesSala}`;
+        } else {
+            badgeRodadaWrapper.classList.add('escondido');
+        }
+
+        // Mostra aviso se o jogador atual foi eliminado
+        bannerEliminado.classList.toggle('escondido', !estouEliminado);
+        tituloLista.textContent = estouEliminado ? "Jogadores em jogo:" : "Suspeitos para Votar:";
+
+        ulVotos.innerHTML = "";
+        ulEliminados.innerHTML = "";
+
+        let totalVivos = 0;
         let totalVotos = 0;
+        let totalEliminados = 0;
+        let euJaContadoNoServidor = false;
 
         jogadores.forEach((j, idx) => {
-            if (j.voto !== "" && j.voto != null) {
-                totalVotos++;
-            }
+            const ehEu = String(j.id) === String(meuID);
+            const cor = obterCorAvatar(j.nome, idx);
+            const inicial = escaparHTML(obterInicial(j.nome));
+            const nome = escaparHTML(j.nome) + (ehEu ? " (Você)" : "");
+            const idEscapado = escaparHTML(j.id);
 
-            if (String(j.id) === String(meuID)) {
+            if (ehEu) {
                 papelReal = j.papel || "???";
                 atualizarPapelUI();
-            } else {
-                const cor = obterCorAvatar(j.nome, idx);
-                const inicial = escaparHTML(obterInicial(j.nome));
-                const nome = escaparHTML(j.nome);
-                const idEscapado = escaparHTML(j.id);
-                const foiMeuVoto = jaVotei && String(meuVotoAlvo) === String(j.id);
+            }
 
-                let acaoHTML = "";
-                if (jaVotei) {
-                    acaoHTML = foiMeuVoto
-                        ? `<span class="selo-voto escolhido">✓ Seu voto</span>`
-                        : `<span class="selo-voto aguardando">Aguardando</span>`;
-                } else {
-                    acaoHTML = `<button type="button" class="btn btn-vermelho btn-votar" onclick="votar('${idEscapado}')">Votar</button>`;
-                }
-
-                ulVotos.innerHTML += `
-                    <li class="suspeito-item${foiMeuVoto ? ' votado-por-mim' : ''}">
+            if (j.eliminado) {
+                totalEliminados++;
+                ulEliminados.innerHTML += `
+                    <li class="suspeito-item eliminado-item">
                         <div class="suspeito-info">
                             <span class="avatar-bola" style="background:${cor};">${inicial}</span>
                             <span class="suspeito-nome">${nome}</span>
                         </div>
-                        ${acaoHTML}
+                        <span class="selo-voto eliminado">Eliminado</span>
                     </li>`;
+                return;
             }
+
+            totalVivos++;
+            if (j.voto !== "" && j.voto != null) {
+                totalVotos++;
+                if (ehEu) euJaContadoNoServidor = true;
+            }
+
+            if (ehEu) return; // Não lista a si mesmo como opção de voto
+
+            const foiMeuVoto = jaVotei && !estouEliminado && String(meuVotoAlvo) === String(j.id);
+            let acaoHTML = "";
+
+            if (estouEliminado) {
+                acaoHTML = `<span class="selo-voto aguardando">Em jogo</span>`;
+            } else if (jaVotei) {
+                acaoHTML = foiMeuVoto
+                    ? `<span class="selo-voto escolhido">✓ Seu voto</span>`
+                    : `<span class="selo-voto aguardando">Aguardando</span>`;
+            } else {
+                acaoHTML = `<button type="button" class="btn btn-vermelho btn-votar" onclick="votar('${idEscapado}')">Votar</button>`;
+            }
+
+            ulVotos.innerHTML += `
+                <li class="suspeito-item${foiMeuVoto ? ' votado-por-mim' : ''}">
+                    <div class="suspeito-info">
+                        <span class="avatar-bola" style="background:${cor};">${inicial}</span>
+                        <span class="suspeito-nome">${nome}</span>
+                    </div>
+                    ${acaoHTML}
+                </li>`;
         });
 
-        const totalJogadores = jogadores.length;
-        // Se o jogador acabou de votar localmente e o servidor ainda não devolveu o registro
-        if (jaVotei && totalVotos === 0) {
-            totalVotos = 1;
+        blocoEliminados.classList.toggle('escondido', totalEliminados === 0);
+
+        if (jaVotei && !estouEliminado && !euJaContadoNoServidor) {
+            totalVotos++;
         }
-        document.getElementById('badge-votos').textContent = `Votos: ${totalVotos} / ${totalJogadores}`;
-        document.getElementById('dica-votacao').textContent = jaVotei
-            ? "Voto registrado! Aguardando os demais jogadores..."
-            : "Converse com o grupo e toque em Votar quando decidir.";
+
+        document.getElementById('badge-votos').textContent = `Votos: ${totalVotos} / ${totalVivos}`;
+
+        if (estouEliminado) {
+            document.getElementById('dica-votacao').textContent = "Você não vota mais nesta partida. Acompanhe o resultado!";
+        } else if (jaVotei) {
+            document.getElementById('dica-votacao').textContent = "Voto registrado! Aguardando os demais jogadores...";
+        } else {
+            document.getElementById('dica-votacao').textContent = "Converse com o grupo e toque em Votar quando decidir.";
+        }
     }
 
-    // Permite enviar com "Enter" no teclado do celular/PC
+    // Enviar com "Enter" no teclado do celular/PC
     document.getElementById('nome-jogador').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             if (document.getElementById('codigo-sala').value.trim()) entrarSala();
