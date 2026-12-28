@@ -80,6 +80,13 @@
             position: relative;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
         }
 
         .escondido {
@@ -93,6 +100,38 @@
         @keyframes entrarTela {
             from { opacity: 0; transform: translateY(8px) scale(0.985); }
             to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ================= BOTÃO SAIR (TOPO DIREITO) ================= */
+        .btn-sair-topo {
+            position: absolute;
+            top: 26px;
+            right: 14px;
+            height: 34px;
+            padding: 0 11px;
+            border-radius: 11px;
+            border: 1.5px solid rgba(255, 123, 117, 0.32);
+            background: rgba(240, 84, 79, 0.16);
+            color: #ffd5d3;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 20;
+            touch-action: manipulation;
+            transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-sair-topo:hover {
+            background: rgba(240, 84, 79, 0.28);
+            border-color: rgba(255, 123, 117, 0.55);
+        }
+
+        .btn-sair-topo:active {
+            transform: scale(0.95);
         }
 
         /* ================= CABEÇALHOS ================= */
@@ -138,6 +177,8 @@
             justify-content: center;
             gap: 10px;
             margin-bottom: 16px;
+            padding: 0 66px;
+            min-height: 40px;
         }
 
         .mascote-mini {
@@ -152,6 +193,7 @@
             font-weight: 700;
             color: #fff;
             text-shadow: 0 3px 0 rgba(16, 11, 42, 0.65);
+            white-space: nowrap;
         }
 
         /* ================= CAMPOS DE TEXTO ================= */
@@ -276,6 +318,30 @@
         }
         .btn-laranja:active:not(:disabled) {
             box-shadow: 0 1px 0 var(--orange-dark);
+        }
+
+        .btn-neutro {
+            background: linear-gradient(180deg, #574b94 0%, #43377a 100%);
+            box-shadow: 0 5px 0 #261d52, 0 10px 18px rgba(0, 0, 0, 0.22);
+        }
+        .btn-neutro:active:not(:disabled) {
+            box-shadow: 0 1px 0 #261d52;
+        }
+
+        /* ================= ÁREA CLICÁVEL DO LÍDER (SEM MUDAR O VISUAL) ================= */
+        .clicavel-lider {
+            cursor: pointer;
+            transition: transform 0.08s ease, opacity 0.12s ease;
+        }
+
+        .clicavel-lider:active {
+            transform: scale(0.97);
+            opacity: 0.88;
+        }
+
+        .clicavel-lider:focus-visible {
+            outline: 2px solid var(--yellow);
+            outline-offset: 2px;
         }
 
         /* ================= TELA 2: LOBBY ================= */
@@ -758,6 +824,7 @@
             gap: 10px;
             min-width: 0;
             flex: 1;
+            border-radius: 10px;
         }
 
         .suspeito-info .avatar-bola {
@@ -880,6 +947,72 @@
             color: #fcd34d;
         }
 
+        /* ================= MODAL DE CONFIRMAÇÃO (EXPULSAR / SAIR) ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 8, 32, 0.72);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1100;
+            animation: fadeInModal 0.16s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 340px;
+            background: #2c2160;
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            border-radius: 24px;
+            padding: 22px 18px 18px;
+            text-align: center;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+            animation: popModal 0.18s ease-out;
+        }
+
+        @keyframes popModal {
+            from { opacity: 0; transform: scale(0.92) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-titulo {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 8px;
+        }
+
+        .modal-mensagem {
+            font-size: 14.5px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--text-muted);
+            margin: 0 0 20px;
+            word-break: break-word;
+        }
+
+        .modal-acoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .modal-acoes .btn {
+            min-height: 46px;
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
         /* ================= TOAST (NOTIFICAÇÃO) ================= */
         #toast-container {
             position: fixed;
@@ -891,7 +1024,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            z-index: 1000;
+            z-index: 1200;
             pointer-events: none;
         }
 
@@ -962,6 +1095,24 @@
                 padding: 20px 14px 18px;
                 border-radius: 22px;
             }
+            .btn-sair-topo {
+                top: 22px;
+                right: 12px;
+                height: 32px;
+                padding: 0 9px;
+                font-size: 12px;
+            }
+            .brand-compacto {
+                padding: 0 58px;
+                min-height: 36px;
+            }
+            .mascote-mini {
+                width: 34px;
+                height: 34px;
+            }
+            .titulo-compacto {
+                font-size: 20px;
+            }
             .grid-jogadores {
                 grid-template-columns: 1fr;
             }
@@ -980,7 +1131,52 @@
 <div id="confetti-container" aria-hidden="true"></div>
 <div id="toast-container" aria-live="polite"></div>
 
+<!-- Modal reutilizável para Expulsar Jogador e Sair da Sala -->
+<div id="modal-confirmacao" class="modal-backdrop escondido" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-card">
+        <h3 id="modal-titulo" class="modal-titulo">Confirmar</h3>
+        <p id="modal-mensagem" class="modal-mensagem"></p>
+        <div class="modal-acoes">
+            <button type="button" id="btn-modal-cancelar" class="btn btn-neutro" onclick="fecharModal()">Cancelar</button>
+            <button type="button" id="btn-modal-confirmar" class="btn btn-vermelho" onclick="executarAcaoModal()">Confirmar</button>
+        </div>
+    </div>
+</div>
+
 <main class="app-shell">
+
+    <!-- Botão Sair (visível apenas quando dentro de uma sala) -->
+    <button type="button" id="btn-sair-topo" class="btn-sair-topo escondido" onclick="abrirModalSair()" aria-label="Sair da sala">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Sair</span>
+    </button>
+
+    <!-- ================= TELA 0: RECONECTANDO (APÓS F5) ================= -->
+    <section id="tela-reconectando" class="tela escondido">
+        <div class="brand-hero" style="margin-bottom: 10px;">
+            <svg class="mascote-hero" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" fill="#4f3ba0" opacity="0.38"/>
+                <path d="M26 108c2-20 14-31 34-31s32 11 34 31z" fill="#3a335c" stroke="#181234" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M49 79l11 22 11-22z" fill="#ffffff" stroke="#181234" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M57 81h6l3 20-6 5-6-5z" fill="#f0544f" stroke="#181234" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="52" y="68" width="16" height="12" rx="5" fill="#f5bd96" stroke="#181234" stroke-width="3.5"/>
+                <ellipse cx="60" cy="54" rx="22" ry="20" fill="#ffcca8" stroke="#181234" stroke-width="4"/>
+                <circle cx="52" cy="54" r="3.2" fill="#181234"/>
+                <circle cx="68" cy="54" r="3.2" fill="#181234"/>
+                <path d="M53 63c3 3.5 11 3.5 14 0" fill="none" stroke="#181234" stroke-width="3" stroke-linecap="round"/>
+                <path d="M31 40c0-17 11-24 29-24s29 7 29 24z" fill="#4f4873" stroke="#181234" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="31" y="34" width="58" height="8" rx="3" fill="#f0544f" stroke="#181234" stroke-width="3"/>
+                <ellipse cx="60" cy="41" rx="38" ry="8" fill="#3a335c" stroke="#181234" stroke-width="4"/>
+                <circle cx="85" cy="60" r="11" fill="#9de2ff" fill-opacity="0.88" stroke="#39496e" stroke-width="5"/>
+            </svg>
+            <h2 class="titulo-hero" style="font-size: 26px;">O <span class="destaque">Impostor</span></h2>
+            <p class="texto-espera" style="margin-top: 10px;">Reconectando à sala <span id="lbl-sala-reconectando">---</span><span class="pontinhos"></span></p>
+        </div>
+    </section>
 
     <!-- ================= TELA 1: LOGIN ================= -->
     <section id="tela-inicial" class="tela">
@@ -1193,16 +1389,17 @@
 <script>
     /**
      * =========================================================================
-     * JOGO DO IMPOSTOR - FRONTEND (PARTY GAME + MÚLTIPLAS VOTAÇÕES)
+     * JOGO DO IMPOSTOR - FRONTEND (PARTY GAME + EXPULSÃO + RECONEXÃO)
      * =========================================================================
      */
 
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyB28g9F4BVkyU8q83b3HnnRGO3qrkR4qGEMwt82f-CkCg2eBVscHbvPcWLbXX6lGwj/exec";
+    const STORAGE_KEY = "o_impostor_sessao_v1";
 
     // Tempos de polling (em milissegundos)
     const POLL_RAPIDO = 3000;      // Lobby, pós-voto e resultado (3s)
     const POLL_ESPECTADOR = 8000;  // Jogador já eliminado acompanhando (8s)
-    const POLL_DISCUSSAO = 60000;  // Jogador vivo discutindo antes de votar (60s)
+    const POLL_DISCUSSAO = 8000;  // Jogador vivo discutindo antes de votar (60s)
 
     const CORES_AVATAR = [
         "#f0544f", "#39a0ed", "#33c875", "#f59e0b", "#a855f7",
@@ -1250,18 +1447,28 @@
             <circle cx="60" cy="82" r="4.5" fill="#241a49"/>
         </svg>`;
 
-    let meuID = Math.random().toString(36).substring(2, 10);
+    function gerarNovoID() {
+        return Math.random().toString(36).substring(2, 10) + Date.now().toString(36).slice(-4);
+    }
+
+    let meuID = gerarNovoID();
     let meuNome = "";
     let salaAtual = "";
+    let statusSalaAtual = "";
     let loopAtualizacao = null;
+    let intervaloAtual = POLL_RAPIDO;
     let seqRequisicao = 0;
     let ultimaSeqAplicada = 0;
-    let intervaloAtual = POLL_RAPIDO;
+
     let jaVotei = false;
     let meuVotoAlvo = null;
     let votoEmEnvio = false;
+    let criandoSala = false;
+    let entrandoSala = false;
     let partidaIniciando = false;
     let acaoRodadaEmEnvio = false;
+    let saindoDaSala = false;
+
     let papelReal = "???";
     let papelOculto = false;
     let estouEliminado = false;
@@ -1272,6 +1479,76 @@
     let ultimosJogadores = [];
     let ultimoLider = "";
     let confeteAtivo = false;
+
+    let tipoModalAtual = null;   // "expulsar" | "sair"
+    let alvoModalID = "";
+    let acaoModalEmEnvio = false;
+
+    // ---------------- PERSISTÊNCIA DA SESSÃO (F5 / RELOAD) ----------------
+
+    function salvarSessao() {
+        if (!salaAtual || !meuID) return;
+        try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+                meuID,
+                meuNome,
+                salaAtual,
+                papelOculto
+            }));
+        } catch (e) {
+            // Ignora erro caso armazenamento esteja bloqueado no navegador
+        }
+    }
+
+    function lerSessao() {
+        try {
+            const bruto = sessionStorage.getItem(STORAGE_KEY);
+            if (!bruto) return null;
+            const dados = JSON.parse(bruto);
+            if (dados && dados.salaAtual && dados.meuID) {
+                return dados;
+            }
+        } catch (e) {
+            return null;
+        }
+        return null;
+    }
+
+    function limparSessao(gerarIdNovo = true) {
+        try {
+            sessionStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+            // Ignora erro
+        }
+        clearInterval(loopAtualizacao);
+        loopAtualizacao = null;
+        ultimaSeqAplicada = ++seqRequisicao;
+
+        salaAtual = "";
+        statusSalaAtual = "";
+        papelReal = "???";
+        papelOculto = false;
+        estouEliminado = false;
+        jaVotei = false;
+        meuVotoAlvo = null;
+        votoEmEnvio = false;
+        saindoDaSala = false;
+        ultimosJogadores = [];
+        ultimoLider = "";
+        maxVotacoesSala = 1;
+        votacaoAtualSala = 1;
+        ultimoNumeroVotacao = 1;
+
+        if (gerarIdNovo) {
+            meuID = gerarNovoID();
+        }
+
+        fecharModal(true);
+        liberarBotoesRodada();
+        limparConfete();
+    }
+
+    // ---------------- UTILITÁRIOS ----------------
 
     function escaparHTML(texto) {
         return String(texto ?? "")
@@ -1334,13 +1611,17 @@
         }
     }
 
-    function liberarBotoesRodada() {
-        partidaIniciando = false;
+    function liberarBotoesAcaoRodada() {
         acaoRodadaEmEnvio = false;
-        definirCarregando(document.getElementById('btn-iniciar'), false);
         definirCarregando(document.getElementById('btn-reiniciar'), false);
         definirCarregando(document.getElementById('btn-revotar'), false);
         definirCarregando(document.getElementById('btn-proxima'), false);
+    }
+
+    function liberarBotoesRodada() {
+        partidaIniciando = false;
+        definirCarregando(document.getElementById('btn-iniciar'), false);
+        liberarBotoesAcaoRodada();
     }
 
     function ativarConfete() {
@@ -1378,12 +1659,16 @@
     }
 
     function mostrarTela(telaId) {
+        document.getElementById('tela-reconectando').classList.add('escondido');
         document.getElementById('tela-inicial').classList.add('escondido');
         document.getElementById('tela-lobby').classList.add('escondido');
         document.getElementById('tela-jogo').classList.add('escondido');
         document.getElementById('tela-resultado').classList.add('escondido');
 
         document.getElementById(telaId).classList.remove('escondido');
+
+        const mostrarSair = (telaId === 'tela-lobby' || telaId === 'tela-jogo' || telaId === 'tela-resultado');
+        document.getElementById('btn-sair-topo').classList.toggle('escondido', !mostrarSair);
 
         if (telaId !== 'tela-resultado') {
             limparConfete();
@@ -1417,6 +1702,7 @@
 
     function alternarVisibilidadePapel() {
         papelOculto = !papelOculto;
+        salvarSessao();
         atualizarPapelUI();
     }
 
@@ -1447,8 +1733,133 @@
         }
     }
 
-    // Criar Sala
+    // ---------------- MODAL (EXPULSAR / SAIR) ----------------
+
+    function abrirModalExpulsar(idAlvo) {
+        if (String(ultimoLider) !== String(meuID)) return;
+        if (String(idAlvo) === String(meuID)) return;
+
+        const jogador = ultimosJogadores.find(j => String(j.id) === String(idAlvo));
+        if (!jogador) return;
+
+        tipoModalAtual = "expulsar";
+        alvoModalID = String(jogador.id);
+
+        document.getElementById('modal-titulo').textContent = "Expulsar da sala?";
+        const detalhe = (statusSalaAtual === "Jogando" && !jogador.eliminado)
+            ? `Se ele(a) for o Impostor, a equipe vence na hora. Votos nele(a) serão liberados.`
+            : `Ele(a) será removido(a) da sala imediatamente.`;
+        document.getElementById('modal-mensagem').textContent = `Deseja expulsar ${jogador.nome}? ${detalhe}`;
+
+        const btnConfirmar = document.getElementById('btn-modal-confirmar');
+        btnConfirmar.dataset.textoOriginal = "Expulsar";
+        btnConfirmar.textContent = "Expulsar";
+        btnConfirmar.disabled = false;
+        document.getElementById('btn-modal-cancelar').disabled = false;
+
+        document.getElementById('modal-confirmacao').classList.remove('escondido');
+    }
+
+    function abrirModalSair() {
+        if (!salaAtual) return;
+
+        tipoModalAtual = "sair";
+        alvoModalID = "";
+
+        document.getElementById('modal-titulo').textContent = "Sair da sala?";
+        const detalhe = (statusSalaAtual === "Jogando" && !estouEliminado)
+            ? "A partida continuará sem você (se você for o Impostor, a equipe vence)."
+            : "Você voltará para a tela inicial.";
+        document.getElementById('modal-mensagem').textContent = detalhe;
+
+        const btnConfirmar = document.getElementById('btn-modal-confirmar');
+        btnConfirmar.dataset.textoOriginal = "Sair";
+        btnConfirmar.textContent = "Sair";
+        btnConfirmar.disabled = false;
+        document.getElementById('btn-modal-cancelar').disabled = false;
+
+        document.getElementById('modal-confirmacao').classList.remove('escondido');
+    }
+
+    function fecharModal(forcar = false) {
+        if (acaoModalEmEnvio && !forcar) return;
+        document.getElementById('modal-confirmacao').classList.add('escondido');
+        tipoModalAtual = null;
+        alvoModalID = "";
+        acaoModalEmEnvio = false;
+        definirCarregando(document.getElementById('btn-modal-confirmar'), false);
+        document.getElementById('btn-modal-cancelar').disabled = false;
+    }
+
+    function executarAcaoModal() {
+        if (acaoModalEmEnvio || !tipoModalAtual) return;
+
+        const acaoTipo = tipoModalAtual;
+        const idAlvo = alvoModalID;
+        const btnConfirmar = document.getElementById('btn-modal-confirmar');
+        const btnCancelar = document.getElementById('btn-modal-cancelar');
+
+        acaoModalEmEnvio = true;
+        btnCancelar.disabled = true;
+
+        if (acaoTipo === "expulsar") {
+            definirCarregando(btnConfirmar, true, "Expulsando...");
+            const url = `${SCRIPT_URL}?acao=expulsarJogador&codigo=${encodeURIComponent(salaAtual)}&id=${encodeURIComponent(meuID)}&alvoId=${encodeURIComponent(idAlvo)}`;
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    acaoModalEmEnvio = false;
+                    fecharModal(true);
+                    if (data.erro) {
+                        mostrarAviso(data.erro, "erro", 3800);
+                    } else {
+                        mostrarAviso(`${data.nomeRemovido || "Jogador"} foi expulso da sala.`, "sucesso", 2600);
+                    }
+                    ultimaSeqAplicada = ++seqRequisicao;
+                    atualizarTela();
+                })
+                .catch(() => {
+                    acaoModalEmEnvio = false;
+                    btnCancelar.disabled = false;
+                    definirCarregando(btnConfirmar, false);
+                    mostrarAviso("Erro de conexão ao expulsar jogador.", "erro");
+                });
+        } else if (acaoTipo === "sair") {
+            definirCarregando(btnConfirmar, true, "Saindo...");
+            saindoDaSala = true;
+            const codigoSaida = salaAtual;
+            const idSaida = meuID;
+            const url = `${SCRIPT_URL}?acao=sairSala&codigo=${encodeURIComponent(codigoSaida)}&id=${encodeURIComponent(idSaida)}`;
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.erro && String(data.erro).toLowerCase().includes("ocupado")) {
+                        saindoDaSala = false;
+                        acaoModalEmEnvio = false;
+                        btnCancelar.disabled = false;
+                        definirCarregando(btnConfirmar, false);
+                        mostrarAviso(data.erro, "erro", 3600);
+                        return;
+                    }
+                    limparSessao(true);
+                    mostrarTela('tela-inicial');
+                    mostrarAviso("Você saiu da sala.", "info", 2200);
+                })
+                .catch(() => {
+                    limparSessao(true);
+                    mostrarTela('tela-inicial');
+                    mostrarAviso("Você saiu da sala neste aparelho.", "info", 2800);
+                });
+        }
+    }
+
+    // ---------------- AÇÕES DO JOGO ----------------
+
     function criarSala() {
+        if (criandoSala || entrandoSala) return;
+
         const inputNome = document.getElementById('nome-jogador');
         const inputCodigo = document.getElementById('codigo-sala');
         const codigoDigitado = inputCodigo.value.trim();
@@ -1458,12 +1869,13 @@
             return mostrarAviso("Código de sala inserido, apague para criar nova sala", "erro");
         }
 
-        meuNome = inputNome.value.trim();
+        meuNome = inputNome.value.trim().replace(/\s+/g, " ");
         if (!meuNome) {
             inputNome.focus();
             return mostrarAviso("Digite seu nome para criar a sala!", "erro");
         }
 
+        criandoSala = true;
         const btn = document.getElementById('btn-criar');
         definirCarregando(btn, true, "Criando sala...");
 
@@ -1477,6 +1889,9 @@
                 }
 
                 salaAtual = String(data.codigo);
+                if (data.nome) meuNome = data.nome;
+                salvarSessao();
+
                 document.getElementById('lbl-codigo').textContent = salaAtual;
                 document.getElementById('painel-lider').classList.remove('escondido');
                 document.getElementById('msg-aguardando-inicio').classList.add('escondido');
@@ -1487,15 +1902,17 @@
                 mostrarAviso("Erro de conexão ao criar a sala. Tente novamente.", "erro");
             })
             .finally(() => {
+                criandoSala = false;
                 definirCarregando(btn, false);
             });
     }
 
-    // Entrar em Sala
     function entrarSala() {
+        if (entrandoSala || criandoSala) return;
+
         const inputNome = document.getElementById('nome-jogador');
         const inputCodigo = document.getElementById('codigo-sala');
-        meuNome = inputNome.value.trim();
+        meuNome = inputNome.value.trim().replace(/\s+/g, " ");
         const codigo = inputCodigo.value.trim();
 
         if (!meuNome || !codigo) {
@@ -1504,6 +1921,7 @@
             return mostrarAviso("Digite seu nome e o código da sala!", "erro");
         }
 
+        entrandoSala = true;
         const btn = document.getElementById('btn-entrar');
         definirCarregando(btn, true, "Entrando...");
 
@@ -1517,6 +1935,9 @@
                 }
 
                 salaAtual = String(codigo);
+                if (data.nome) meuNome = data.nome;
+                salvarSessao();
+
                 document.getElementById('lbl-codigo').textContent = salaAtual;
                 document.getElementById('painel-lider').classList.add('escondido');
                 document.getElementById('msg-aguardando-inicio').classList.remove('escondido');
@@ -1527,6 +1948,7 @@
                 mostrarAviso("Erro de conexão ao entrar na sala. Tente novamente.", "erro");
             })
             .finally(() => {
+                entrandoSala = false;
                 definirCarregando(btn, false);
             });
     }
@@ -1540,7 +1962,7 @@
         partidaIniciando = true;
         definirCarregando(btn, true, "Iniciando...");
 
-        const url = `${SCRIPT_URL}?acao=iniciarPartida&codigo=${encodeURIComponent(salaAtual)}&tema=${encodeURIComponent(tema)}&maxVotacoes=${encodeURIComponent(maxVotacoesSelecionado)}`;
+        const url = `${SCRIPT_URL}?acao=iniciarPartida&codigo=${encodeURIComponent(salaAtual)}&tema=${encodeURIComponent(tema)}&maxVotacoes=${encodeURIComponent(maxVotacoesSelecionado)}&id=${encodeURIComponent(meuID)}`;
         fetch(url)
             .then(res => res.json())
             .then(data => {
@@ -1549,6 +1971,7 @@
                     definirCarregando(btn, false);
                     mostrarAviso(data.erro, "erro", 4000);
                 } else {
+                    ultimaSeqAplicada = ++seqRequisicao;
                     atualizarTela();
                 }
             })
@@ -1559,7 +1982,6 @@
             });
     }
 
-    // Ação de Votar
     function votar(idAlvo) {
         if (jaVotei || votoEmEnvio || estouEliminado) return;
 
@@ -1576,11 +1998,13 @@
                     jaVotei = false;
                     meuVotoAlvo = null;
                     mostrarAviso(data.erro, "erro", 3800);
+                    ultimaSeqAplicada = ++seqRequisicao;
                     atualizarTela();
                     return;
                 }
                 mostrarAviso("Voto computado!", "sucesso", 2200);
                 ajustarVelocidadePolling(POLL_RAPIDO);
+                ultimaSeqAplicada = ++seqRequisicao;
                 atualizarTela();
             })
             .catch(() => {
@@ -1589,6 +2013,7 @@
                 mostrarAviso("Sem resposta do servidor. Verificando seu voto...", "info", 2800);
                 desenharTelaJogo(ultimosJogadores);
                 ajustarVelocidadePolling(POLL_RAPIDO);
+                ultimaSeqAplicada = ++seqRequisicao;
                 atualizarTela();
             })
             .finally(() => {
@@ -1596,12 +2021,12 @@
             });
     }
 
-    function iniciarPolling() {
+    function iniciarPolling(manterPapelOculto = false) {
         clearInterval(loopAtualizacao);
         intervaloAtual = POLL_RAPIDO;
         jaVotei = false;
         meuVotoAlvo = null;
-        papelOculto = false;
+        if (!manterPapelOculto) papelOculto = false;
         papelReal = "???";
         estouEliminado = false;
         maxVotacoesSala = 1;
@@ -1614,6 +2039,7 @@
 
     function desenharListaLobby(jogadores, idLider) {
         const ulLobby = document.getElementById('lista-jogadores-lobby');
+        const souLider = String(idLider) === String(meuID);
         document.getElementById('lbl-qtd-jogadores').textContent = jogadores.length;
         ulLobby.innerHTML = "";
 
@@ -1624,9 +2050,14 @@
             const inicial = escaparHTML(obterInicial(j.nome));
             const nomeExibicao = escaparHTML(j.nome) + (ehEu ? " (Você)" : "");
             const coroa = ehLider ? '<span class="avatar-coroa" title="Líder">👑</span>' : '';
+            const podeExpulsar = souLider && !ehEu;
+            const idEscapado = escaparHTML(j.id);
+            const attrsExpulsar = podeExpulsar
+                ? `data-expulsar-id="${idEscapado}" role="button" tabindex="0" aria-label="Opções para ${escaparHTML(j.nome)}"`
+                : '';
 
             ulLobby.innerHTML += `
-                <li class="jogador-pill${ehEu ? ' eh-eu' : ''}">
+                <li class="jogador-pill${ehEu ? ' eh-eu' : ''}${podeExpulsar ? ' clicavel-lider' : ''}" ${attrsExpulsar}>
                     <span class="avatar-bola" style="background:${cor};">${inicial}${coroa}</span>
                     <span class="jogador-nome">${nomeExibicao}</span>
                 </li>`;
@@ -1635,43 +2066,47 @@
 
     // Atualização da Tela (Sincronização)
     function atualizarTela() {
-        if (!salaAtual) return;
+        if (!salaAtual || saindoDaSala) return;
         const salaDaReq = salaAtual;
         const minhaSeq = ++seqRequisicao;
 
         fetch(`${SCRIPT_URL}?acao=estadoSala&codigo=${encodeURIComponent(salaDaReq)}&_t=${Date.now()}`)
             .then(res => res.json())
             .then(data => {
-                // Ignora respostas antigas fora de ordem ou de outra sala
-                if (salaDaReq !== salaAtual || minhaSeq < ultimaSeqAplicada) return;
+                if (saindoDaSala || salaDaReq !== salaAtual || minhaSeq < ultimaSeqAplicada) return;
                 ultimaSeqAplicada = minhaSeq;
+
                 if (data.erro) {
                     mostrarAviso(data.erro, "erro", 4500);
-                    clearInterval(loopAtualizacao);
-                    loopAtualizacao = null;
-                    salaAtual = "";
-                    papelReal = "???";
-                    estouEliminado = false;
-                    liberarBotoesRodada();
-                    limparConfete();
+                    limparSessao(true);
                     mostrarTela('tela-inicial');
                     return;
                 }
 
                 const jogadores = data.jogadores || [];
+                const eu = jogadores.find(j => String(j.id) === String(meuID));
+
+                // Se este jogador foi expulso (ou não está mais na sala após F5)
+                if (!eu) {
+                    mostrarAviso("Você foi removido da sala pelo líder.", "erro", 4500);
+                    limparSessao(true);
+                    mostrarTela('tela-inicial');
+                    return;
+                }
+
                 const status = String(data.sala.status || "");
                 const souLider = String(data.sala.lider) === String(meuID);
+                statusSalaAtual = status;
                 maxVotacoesSala = Number(data.sala.maxVotacoes) || 1;
                 votacaoAtualSala = Number(data.sala.votacaoAtual) || 1;
                 ultimosJogadores = jogadores;
-                ultimoLider = data.sala.lider;
+                ultimoLider = String(data.sala.lider);
+                if (eu.nome) meuNome = eu.nome;
+                estouEliminado = Boolean(eu.eliminado);
+                if (eu.papel) papelReal = eu.papel;
+                salvarSessao();
 
-                const eu = jogadores.find(j => String(j.id) === String(meuID));
-                estouEliminado = Boolean(eu && eu.eliminado);
-                if (eu && eu.papel) {
-                    papelReal = eu.papel;
-                }
-
+                document.getElementById('lbl-codigo').textContent = salaAtual;
                 desenharListaLobby(jogadores, ultimoLider);
 
                 // Reseta painéis de resultado
@@ -1681,10 +2116,7 @@
                 document.getElementById('msg-aguardando-lider').classList.remove('escondido');
 
                 if (status === "Aguardando") {
-                    acaoRodadaEmEnvio = false;
-                    definirCarregando(document.getElementById('btn-reiniciar'), false);
-                    definirCarregando(document.getElementById('btn-revotar'), false);
-                    definirCarregando(document.getElementById('btn-proxima'), false);
+                    liberarBotoesAcaoRodada();
                     mostrarTela('tela-lobby');
                     jaVotei = false;
                     meuVotoAlvo = null;
@@ -1716,9 +2148,18 @@
                     if (estouEliminado) {
                         jaVotei = false;
                         meuVotoAlvo = null;
-                    } else if (eu && eu.voto !== "" && eu.voto != null && !votoEmEnvio) {
-                        jaVotei = true;
-                        meuVotoAlvo = String(eu.voto);
+                    } else if (!votoEmEnvio) {
+                        const votoServidor = (eu.voto !== "" && eu.voto != null) ? String(eu.voto) : null;
+                        if (votoServidor) {
+                            jaVotei = true;
+                            meuVotoAlvo = votoServidor;
+                        } else {
+                            if (jaVotei && meuVotoAlvo && !jogadores.some(j => String(j.id) === String(meuVotoAlvo))) {
+                                mostrarAviso("O jogador em quem você votou saiu da sala. Vote novamente!", "info", 4200);
+                            }
+                            jaVotei = false;
+                            meuVotoAlvo = null;
+                        }
                     }
 
                     desenharTelaJogo(jogadores);
@@ -1733,7 +2174,7 @@
                 }
                 else if (status.startsWith("Resultado") || status.startsWith("Empate") || status.startsWith("Eliminacao")) {
                     mostrarTela('tela-resultado');
-			partidaIniciando = false;
+                    partidaIniciando = false;
                     definirCarregando(document.getElementById('btn-iniciar'), false);
                     jaVotei = false;
                     meuVotoAlvo = null;
@@ -1776,9 +2217,19 @@
                         limparConfete();
                     } else if (euVenci) {
                         tituloResultado.textContent = souImpostor ? "Você venceu!" : "Fim de Rodada!";
-                        msgResultado.textContent = souImpostor
-                            ? textoFinal.replace("Vocês erraram!", "Você enganou a equipe!").replace(/\. (?:O Impostor|Sobraram).*$/, ".")
-                            : textoFinal;
+                        if (souImpostor) {
+                            if (textoFinal.startsWith("Vocês erraram!")) {
+                                msgResultado.textContent = textoFinal
+                                    .replace("Vocês erraram!", "Você enganou a equipe!")
+                                    .replace(/\. (?:O Impostor|Sobraram).*$/, ".");
+                            } else {
+                                msgResultado.textContent = textoFinal
+                                    .replace(/\.\s*O Impostor era [^!.]*[!.]?$/, ".")
+                                    .replace(/\s*e o Impostor era [^!.]*[!.]?$/, " e você não foi descoberto!");
+                            }
+                        } else {
+                            msgResultado.textContent = textoFinal;
+                        }
                         iconeResultado.innerHTML = SVG_VITORIA;
                         ativarConfete();
                     } else {
@@ -1818,7 +2269,7 @@
         meuVotoAlvo = null;
         papelOculto = false;
 
-        fetch(`${SCRIPT_URL}?acao=reiniciar&codigo=${encodeURIComponent(salaAtual)}`)
+        fetch(`${SCRIPT_URL}?acao=reiniciar&codigo=${encodeURIComponent(salaAtual)}&id=${encodeURIComponent(meuID)}`)
             .then(res => res.json())
             .then(data => {
                 if (data.erro) {
@@ -1826,6 +2277,7 @@
                     definirCarregando(btn, false);
                     mostrarAviso(data.erro, "erro");
                 } else {
+                    ultimaSeqAplicada = ++seqRequisicao;
                     atualizarTela();
                 }
             })
@@ -1845,7 +2297,7 @@
         jaVotei = false;
         meuVotoAlvo = null;
 
-        fetch(`${SCRIPT_URL}?acao=novaVotacao&codigo=${encodeURIComponent(salaAtual)}`)
+        fetch(`${SCRIPT_URL}?acao=novaVotacao&codigo=${encodeURIComponent(salaAtual)}&id=${encodeURIComponent(meuID)}`)
             .then(res => res.json())
             .then(data => {
                 if (data.erro) {
@@ -1853,6 +2305,7 @@
                     definirCarregando(btn, false);
                     mostrarAviso(data.erro, "erro");
                 } else {
+                    ultimaSeqAplicada = ++seqRequisicao;
                     atualizarTela();
                 }
             })
@@ -1871,8 +2324,8 @@
         const badgeRodadaWrapper = document.getElementById('rodada-badge-wrapper');
         const badgeRodada = document.getElementById('badge-rodada-votacao');
         const tituloLista = document.getElementById('lbl-titulo-lista');
+        const souLider = String(ultimoLider) === String(meuID);
 
-        // Mostra badge "Votação X de Y" quando há mais de 1 votação configurada
         if (maxVotacoesSala > 1) {
             badgeRodadaWrapper.classList.remove('escondido');
             badgeRodada.textContent = `Votação ${votacaoAtualSala} de ${maxVotacoesSala}`;
@@ -1880,7 +2333,6 @@
             badgeRodadaWrapper.classList.add('escondido');
         }
 
-        // Mostra aviso se o jogador atual foi eliminado
         bannerEliminado.classList.toggle('escondido', !estouEliminado);
         tituloLista.textContent = estouEliminado ? "Jogadores em jogo:" : "Suspeitos para Votar:";
 
@@ -1898,6 +2350,10 @@
             const inicial = escaparHTML(obterInicial(j.nome));
             const nome = escaparHTML(j.nome) + (ehEu ? " (Você)" : "");
             const idEscapado = escaparHTML(j.id);
+            const podeExpulsar = souLider && !ehEu;
+            const attrsExpulsar = podeExpulsar
+                ? `data-expulsar-id="${idEscapado}" role="button" tabindex="0" aria-label="Opções para ${escaparHTML(j.nome)}"`
+                : '';
 
             if (ehEu) {
                 papelReal = j.papel || "???";
@@ -1908,7 +2364,7 @@
                 totalEliminados++;
                 ulEliminados.innerHTML += `
                     <li class="suspeito-item eliminado-item">
-                        <div class="suspeito-info">
+                        <div class="suspeito-info${podeExpulsar ? ' clicavel-lider' : ''}" ${attrsExpulsar}>
                             <span class="avatar-bola" style="background:${cor};">${inicial}</span>
                             <span class="suspeito-nome">${nome}</span>
                         </div>
@@ -1923,7 +2379,7 @@
                 if (ehEu) euJaContadoNoServidor = true;
             }
 
-            if (ehEu) return; // Não lista a si mesmo como opção de voto
+            if (ehEu) return;
 
             const foiMeuVoto = jaVotei && !estouEliminado && String(meuVotoAlvo) === String(j.id);
             let acaoHTML = "";
@@ -1940,7 +2396,7 @@
 
             ulVotos.innerHTML += `
                 <li class="suspeito-item${foiMeuVoto ? ' votado-por-mim' : ''}">
-                    <div class="suspeito-info">
+                    <div class="suspeito-info${podeExpulsar ? ' clicavel-lider' : ''}" ${attrsExpulsar}>
                         <span class="avatar-bola" style="background:${cor};">${inicial}</span>
                         <span class="suspeito-nome">${nome}</span>
                     </div>
@@ -1965,16 +2421,73 @@
         }
     }
 
-    // Enviar com "Enter" no teclado do celular/PC
+    // ---------------- EVENTOS GLOBAIS ----------------
+
+    // Delegação para clique nas caixinhas dos jogadores (apenas quando o líder toca)
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-votar')) return;
+        const alvo = e.target.closest('[data-expulsar-id]');
+        if (alvo) {
+            abrirModalExpulsar(alvo.dataset.expulsarId);
+        }
+    });
+
+    // Fecha modal ao tocar no fundo escuro fora do cartão
+    document.getElementById('modal-confirmacao').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-confirmacao') {
+            fecharModal();
+        }
+    });
+
+    // Atalhos de teclado (Escape fecha modal; Enter/Espaço abre confirmação em card focado)
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !document.getElementById('modal-confirmacao').classList.contains('escondido')) {
+            fecharModal();
+            return;
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.hasAttribute('data-expulsar-id')) {
+            e.preventDefault();
+            abrirModalExpulsar(document.activeElement.dataset.expulsarId);
+        }
+    });
+
+    // Enviar com "Enter" no teclado do celular/PC (respeitando travas)
     document.getElementById('nome-jogador').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
+            if (entrandoSala || criandoSala) return;
             if (document.getElementById('codigo-sala').value.trim()) entrarSala();
             else document.getElementById('codigo-sala').focus();
         }
     });
     document.getElementById('codigo-sala').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') entrarSala();
+        if (e.key === 'Enter') {
+            if (entrandoSala || criandoSala) return;
+            entrarSala();
+        }
     });
+// atualiziar tela caso tela do celular seja apagada ou fiiique em 2 plano
+document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && salaAtual && !saindoDaSala) {
+            atualizarTela();
+        }
+    });
+
+    // Tenta restaurar sessão automaticamente ao abrir/recarregar (F5)
+    (function restaurarSessao() {
+        const sessao = lerSessao();
+        if (!sessao) return;
+
+        meuID = String(sessao.meuID);
+        meuNome = String(sessao.meuNome || "");
+        salaAtual = String(sessao.salaAtual);
+        papelOculto = Boolean(sessao.papelOculto);
+
+        if (meuNome) document.getElementById('nome-jogador').value = meuNome;
+        document.getElementById('lbl-codigo').textContent = salaAtual;
+        document.getElementById('lbl-sala-reconectando').textContent = salaAtual;
+        mostrarTela('tela-reconectando');
+        iniciarPolling(true);
+    })();
 </script>
 </body>
 </html>
