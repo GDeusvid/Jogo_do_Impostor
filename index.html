@@ -646,6 +646,17 @@
             overflow: hidden;
         }
 
+        @keyframes pulsarTroca {
+            0% { transform: scale(1); filter: brightness(1); }
+            35% { transform: scale(1.035); filter: brightness(1.22); }
+            70% { transform: scale(0.99); filter: brightness(1.05); }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+
+        .ticket-papel.palavra-trocada {
+            animation: pulsarTroca 0.65s ease-out;
+        }
+
         .ticket-papel::before {
             content: '';
             position: absolute;
@@ -725,6 +736,63 @@
 
         .btn-olho:active {
             transform: translateY(-50%) scale(0.92);
+        }
+
+        /* ================= BOTÃO DISCRETO: TROCAR PALAVRA ================= */
+        .barra-troca {
+            display: flex;
+            justify-content: center;
+            margin: 2px 0 14px;
+        }
+
+        .btn-troca {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 34px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e4defc;
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-troca:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-troca:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .btn-troca.ativo {
+            background: rgba(255, 210, 76, 0.18);
+            border-color: rgba(255, 210, 76, 0.65);
+            color: var(--yellow);
+        }
+
+        .btn-troca:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+	.btn-troca.bloqueado {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+
+        .btn-troca.bloqueado:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.18);
         }
 
         .banner-eliminado {
@@ -1126,14 +1194,13 @@
         }
 
         .app-footer {
-    margin-top: 14px;
-    text-align: center;
-    font-size: 7px;
-    font-weight: 700;
-    color: var(--text-muted);
-    opacity: 0.75;
-}
-
+            margin-top: 14px;
+            text-align: center;
+            font-size: 7px;
+            font-weight: 700;
+            color: var(--text-muted);
+            opacity: 0.75;
+        }
     </style>
 </head>
 <body>
@@ -1351,6 +1418,11 @@
             </button>
         </div>
 
+        <!-- Botão discreto de troca democrática (50% + 1 dos vivos, antes do 1º voto) -->
+        <div id="barra-troca" class="barra-troca escondido">
+            <button type="button" id="btn-trocar-palavra" class="btn-troca" aria-pressed="false" onclick="pedirTrocaPalavra()"></button>
+        </div>
+
         <div id="banner-eliminado" class="banner-eliminado escondido">
             Você foi eliminado nesta partida! Acompanhe o jogo e aguarde o resultado final sem votar.
         </div>
@@ -1407,7 +1479,7 @@
 <script>
     /**
      * =========================================================================
-     * JOGO DO IMPOSTOR - FRONTEND (PARTY GAME + EXPULSÃO + RECONEXÃO)
+     * JOGO DO IMPOSTOR - FRONTEND (PARTY GAME + EXPULSÃO + RECONEXÃO + TROCA)
      * =========================================================================
      */
 
@@ -1417,7 +1489,7 @@
     // Tempos de polling (em milissegundos)
     const POLL_RAPIDO = 3000;      // Lobby, pós-voto e resultado (3s)
     const POLL_ESPECTADOR = 8000;  // Jogador já eliminado acompanhando (8s)
-    const POLL_DISCUSSAO = 8000;  // Jogador vivo discutindo antes de votar (60s)
+    const POLL_DISCUSSAO = 8000;   // Jogador vivo discutindo antes de votar (8s)
 
     const CORES_AVATAR = [
         "#f0544f", "#39a0ed", "#33c875", "#f59e0b", "#a855f7",
@@ -1426,6 +1498,8 @@
 
     const SVG_OLHO_ABERTO = '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/>';
     const SVG_OLHO_FECHADO = '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    const SVG_ICONE_TROCA = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
+    const SVG_CHECK_TROCA = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
     const SVG_VITORIA = `
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -1473,6 +1547,7 @@
     let meuNome = "";
     let salaAtual = "";
     let statusSalaAtual = "";
+    let statusAnteriorPoll = "";
     let loopAtualizacao = null;
     let intervaloAtual = POLL_RAPIDO;
     let seqRequisicao = 0;
@@ -1486,6 +1561,11 @@
     let partidaIniciando = false;
     let acaoRodadaEmEnvio = false;
     let saindoDaSala = false;
+
+    let trocaFeitaSala = false;
+    let trocaFeitaAnterior = null;
+    let meuPedidoTroca = false;
+    let trocaEmEnvio = false;
 
     let papelReal = "???";
     let papelOculto = false;
@@ -1544,12 +1624,17 @@
 
         salaAtual = "";
         statusSalaAtual = "";
+        statusAnteriorPoll = "";
         papelReal = "???";
         papelOculto = false;
         estouEliminado = false;
         jaVotei = false;
         meuVotoAlvo = null;
         votoEmEnvio = false;
+        trocaFeitaSala = false;
+        trocaFeitaAnterior = null;
+        meuPedidoTroca = false;
+        trocaEmEnvio = false;
         saindoDaSala = false;
         ultimosJogadores = [];
         ultimoLider = "";
@@ -1640,6 +1725,14 @@
         partidaIniciando = false;
         definirCarregando(document.getElementById('btn-iniciar'), false);
         liberarBotoesAcaoRodada();
+    }
+
+    function animarTrocaPalavra() {
+        const card = document.getElementById('card-papel');
+        card.classList.remove('palavra-trocada');
+        void card.offsetWidth;
+        card.classList.add('palavra-trocada');
+        setTimeout(() => card.classList.remove('palavra-trocada'), 700);
     }
 
     function ativarConfete() {
@@ -1907,7 +2000,13 @@
                 }
 
                 salaAtual = String(data.codigo);
-                if (data.nome) meuNome = data.nome;
+                if (data.nome) {
+                    meuNome = data.nome;
+                    inputNome.value = data.nome;
+                }
+                if (data.limpezaDev && data.mensagem) {
+                    mostrarAviso(data.mensagem, "sucesso", 4200);
+                }
                 salvarSessao();
 
                 document.getElementById('lbl-codigo').textContent = salaAtual;
@@ -2000,6 +2099,54 @@
             });
     }
 
+    function pedirTrocaPalavra() {
+        if (trocaEmEnvio || trocaFeitaSala || estouEliminado || votacaoAtualSala !== 1 || statusSalaAtual !== "Jogando") return;
+
+	const algumVoto = jaVotei || ultimosJogadores.some(j => !j.eliminado && j.voto !== "" && j.voto != null);
+        if (algumVoto) {
+            mostrarAviso("Votação já iniciada!", "erro", 2500);
+            return;
+        }
+
+        const estadoAnterior = meuPedidoTroca;
+        trocaEmEnvio = true;
+        meuPedidoTroca = !estadoAnterior;
+        desenharTelaJogo(ultimosJogadores);
+
+        const url = `${SCRIPT_URL}?acao=pedirTroca&codigo=${encodeURIComponent(salaAtual)}&id=${encodeURIComponent(meuID)}`;
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                trocaEmEnvio = false;
+                if (data.erro) {
+                    meuPedidoTroca = estadoAnterior;
+                    mostrarAviso(data.erro, "erro", 3800);
+                    desenharTelaJogo(ultimosJogadores);
+                    ultimaSeqAplicada = ++seqRequisicao;
+                    atualizarTela();
+                    return;
+                }
+                if (data.trocou) {
+                    meuPedidoTroca = false;
+                } else {
+                    meuPedidoTroca = Boolean(data.pediu);
+                    if (data.mensagem) {
+                        mostrarAviso(data.mensagem, "info", 2000);
+                    }
+                }
+                ultimaSeqAplicada = ++seqRequisicao;
+                atualizarTela();
+            })
+            .catch(() => {
+                trocaEmEnvio = false;
+                meuPedidoTroca = estadoAnterior;
+                mostrarAviso("Sem resposta do servidor. Verificando...", "info", 2800);
+                desenharTelaJogo(ultimosJogadores);
+                ultimaSeqAplicada = ++seqRequisicao;
+                atualizarTela();
+            });
+    }
+
     function votar(idAlvo) {
         if (jaVotei || votoEmEnvio || estouEliminado) return;
 
@@ -2042,8 +2189,13 @@
     function iniciarPolling(manterPapelOculto = false) {
         clearInterval(loopAtualizacao);
         intervaloAtual = POLL_RAPIDO;
+        statusAnteriorPoll = "";
         jaVotei = false;
         meuVotoAlvo = null;
+        trocaFeitaSala = false;
+        trocaFeitaAnterior = null;
+        meuPedidoTroca = false;
+        trocaEmEnvio = false;
         if (!manterPapelOculto) papelOculto = false;
         papelReal = "???";
         estouEliminado = false;
@@ -2114,6 +2266,7 @@
 
                 const status = String(data.sala.status || "");
                 const souLider = String(data.sala.lider) === String(meuID);
+                const trocaServidor = Boolean(data.sala.trocaFeita);
                 statusSalaAtual = status;
                 maxVotacoesSala = Number(data.sala.maxVotacoes) || 1;
                 votacaoAtualSala = Number(data.sala.votacaoAtual) || 1;
@@ -2138,6 +2291,11 @@
                     mostrarTela('tela-lobby');
                     jaVotei = false;
                     meuVotoAlvo = null;
+                    trocaFeitaSala = false;
+                    trocaFeitaAnterior = false;
+                    meuPedidoTroca = false;
+                    trocaEmEnvio = false;
+                    statusAnteriorPoll = status;
                     papelOculto = false;
                     papelReal = "???";
                     estouEliminado = false;
@@ -2157,10 +2315,23 @@
                     liberarBotoesRodada();
                     mostrarTela('tela-jogo');
 
+                    const houveTrocaAgora = (
+                        statusAnteriorPoll === "Jogando" &&
+                        trocaFeitaAnterior === false &&
+                        trocaServidor === true
+                    );
+                    trocaFeitaSala = trocaServidor;
+                    trocaFeitaAnterior = trocaServidor;
+                    statusAnteriorPoll = status;
+
                     if (votacaoAtualSala !== ultimoNumeroVotacao) {
                         jaVotei = false;
                         meuVotoAlvo = null;
                         ultimoNumeroVotacao = votacaoAtualSala;
+                    }
+
+                    if (!trocaEmEnvio) {
+                        meuPedidoTroca = Boolean(eu.pediuTroca) && !trocaFeitaSala;
                     }
 
                     if (estouEliminado) {
@@ -2182,6 +2353,11 @@
 
                     desenharTelaJogo(jogadores);
 
+                    if (houveTrocaAgora) {
+                        animarTrocaPalavra();
+                        mostrarAviso("Palavra trocada! Confiram o cartão.", "sucesso", 4200);
+                    }
+
                     if (estouEliminado) {
                         ajustarVelocidadePolling(POLL_ESPECTADOR);
                     } else if (jaVotei) {
@@ -2196,6 +2372,11 @@
                     definirCarregando(document.getElementById('btn-iniciar'), false);
                     jaVotei = false;
                     meuVotoAlvo = null;
+                    trocaFeitaSala = trocaServidor;
+                    trocaFeitaAnterior = trocaServidor;
+                    meuPedidoTroca = false;
+                    trocaEmEnvio = false;
+                    statusAnteriorPoll = status;
                     papelOculto = false;
                     ajustarVelocidadePolling(POLL_RAPIDO);
 
@@ -2360,7 +2541,9 @@
         let totalVivos = 0;
         let totalVotos = 0;
         let totalEliminados = 0;
+        let totalPedidosTroca = 0;
         let euJaContadoNoServidor = false;
+        let euJaPedidoNoServidor = false;
 
         jogadores.forEach((j, idx) => {
             const ehEu = String(j.id) === String(meuID);
@@ -2396,6 +2579,10 @@
                 totalVotos++;
                 if (ehEu) euJaContadoNoServidor = true;
             }
+            if (j.pediuTroca) {
+                totalPedidosTroca++;
+                if (ehEu) euJaPedidoNoServidor = true;
+            }
 
             if (ehEu) return;
 
@@ -2426,6 +2613,40 @@
 
         if (jaVotei && !estouEliminado && !euJaContadoNoServidor) {
             totalVotos++;
+        }
+
+        if (!estouEliminado && !trocaFeitaSala && trocaEmEnvio) {
+            if (meuPedidoTroca && !euJaPedidoNoServidor) totalPedidosTroca++;
+            else if (!meuPedidoTroca && euJaPedidoNoServidor) totalPedidosTroca = Math.max(0, totalPedidosTroca - 1);
+        }
+
+        const metaTroca = Math.floor(totalVivos / 2) + 1;
+        const mostrarBarraTroca = (
+            statusSalaAtual === "Jogando" &&
+            votacaoAtualSala === 1 &&
+            !trocaFeitaSala &&
+            !estouEliminado &&
+            totalVivos >= 2
+        );
+        const trocaBloqueadaPorVoto = totalVotos > 0;
+
+        const barraTroca = document.getElementById('barra-troca');
+        barraTroca.classList.toggle('escondido', !mostrarBarraTroca);
+        if (mostrarBarraTroca) {
+            const btnTroca = document.getElementById('btn-trocar-palavra');
+            btnTroca.classList.toggle('ativo', !trocaBloqueadaPorVoto && meuPedidoTroca);
+            btnTroca.classList.toggle('bloqueado', trocaBloqueadaPorVoto);
+            btnTroca.disabled = trocaEmEnvio;
+            btnTroca.setAttribute('aria-pressed', (!trocaBloqueadaPorVoto && meuPedidoTroca) ? 'true' : 'false');
+            btnTroca.setAttribute('aria-disabled', trocaBloqueadaPorVoto ? 'true' : 'false');
+
+            if (trocaBloqueadaPorVoto) {
+                btnTroca.innerHTML = `${SVG_ICONE_TROCA}<span>Trocar palavra</span>`;
+            } else {
+                btnTroca.innerHTML = meuPedidoTroca
+                    ? `${SVG_CHECK_TROCA}<span>Troca pedida (${totalPedidosTroca}/${metaTroca})</span>`
+                    : `${SVG_ICONE_TROCA}<span>Trocar palavra (${totalPedidosTroca}/${metaTroca})</span>`;
+            }
         }
 
         document.getElementById('badge-votos').textContent = `Votos: ${totalVotos} / ${totalVivos}`;
@@ -2483,8 +2704,9 @@
             entrarSala();
         }
     });
-// atualiziar tela caso tela do celular seja apagada ou fiiique em 2 plano
-document.addEventListener('visibilitychange', () => {
+
+    // Atualizar tela caso a tela do celular seja apagada ou fique em 2º plano
+    document.addEventListener('visibilitychange', () => {
         if (!document.hidden && salaAtual && !saindoDaSala) {
             atualizarTela();
         }
